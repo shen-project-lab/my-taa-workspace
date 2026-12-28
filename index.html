@@ -553,7 +553,7 @@ $("quickActions").innerHTML=QUICK.map((q,i)=>`<button class="qa qa-${i}" onclick
 function quick(i){const q=QUICK[i];go(q[2]);if(q[3])runSkill(q[3]);}
 function renderRoutine(){const today=new Date().toISOString().slice(0,10);
  if(state.routine.date!==today)state.routine={date:today,checks:{}};
- $("routineDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" — no backlog, no debt. Tick what you do today.";
+ $("routineDate").textContent=new Date().toLocaleDateString((localStorage.getItem("taa-lang")==="ja"?"ja-JP":"en-US"),{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" — no backlog, no debt. Tick what you do today.";
  $("routineList").innerHTML=ROUTINE.map((r,i)=>`<label class="check ${state.routine.checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${state.routine.checks[i]?"checked":""} onchange="toggleRoutine(${i},this.checked)"><span>${r}</span></label>`).join("");}
 function toggleRoutine(i,v){state.routine.checks[i]=v;save();renderRoutine();updateProgress();}
 function renderStats(){$("stats").innerHTML=`<b>${state.cards.length}</b> Knowledge Cards · <b>${SKILLS.length}</b> Skills · <b>${PLAYBOOKS.length}</b> Playbooks<br>Stored locally in this browser only.`;renderRecent();}
