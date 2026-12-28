@@ -237,16 +237,19 @@ h1,h2{color:#43335e;letter-spacing:-.01em}
   <p>Your TAA Workspace is ready.</p></div>
 
   <div class="mascot-wrap">
-    <svg class="mascot" width="96" height="96" viewBox="0 0 120 120" aria-hidden="true">
-      <path d="M28 38 L36 14 L54 30 Z" fill="#fde68a"/><path d="M92 38 L84 14 L66 30 Z" fill="#fde68a"/>
-      <path d="M32 34 L37 20 L48 30 Z" fill="#f9a8d4"/><path d="M88 34 L83 20 L72 30 Z" fill="#f9a8d4"/>
-      <ellipse cx="60" cy="66" rx="42" ry="38" fill="#fef3c7"/>
-      <ellipse cx="60" cy="84" rx="24" ry="16" fill="#fffbeb"/>
-      <path d="M38 62 q6 5 12 0" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M70 62 q6 5 12 0" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="34" cy="74" r="7" fill="#fbcfe8"/><circle cx="86" cy="74" r="7" fill="#fbcfe8"/>
-      <path d="M56 72 q4 3 8 0" stroke="#92400e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M60 88 l-6 8 h12 Z" fill="#f472b6"/><path d="M54 96 h12 l-3 14 h-6 Z" fill="#a78bfa"/>
+    <svg class="mascot" id="mascotDog" width="110" height="110" viewBox="0 0 120 120" aria-hidden="true" title="Click me!" style="cursor:pointer" onclick="dogSpeak()">
+      <ellipse cx="26" cy="58" rx="14" ry="26" fill="#d6a05a" transform="rotate(14 26 58)"/>
+      <ellipse cx="94" cy="58" rx="14" ry="26" fill="#d6a05a" transform="rotate(-14 94 58)"/>
+      <ellipse cx="60" cy="62" rx="40" ry="36" fill="#fff7ea"/>
+      <ellipse cx="60" cy="78" rx="20" ry="14" fill="#ffedd5"/>
+      <circle cx="44" cy="58" r="5" fill="#3f2d20"/><circle cx="76" cy="58" r="5" fill="#3f2d20"/>
+      <circle cx="45.5" cy="56.5" r="1.8" fill="#fff"/><circle cx="77.5" cy="56.5" r="1.8" fill="#fff"/>
+      <ellipse cx="60" cy="70" rx="7" ry="5" fill="#3f2d20"/>
+      <path d="M60 75 q0 6 -7 6 M60 75 q0 6 7 6" stroke="#3f2d20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="86" rx="6" ry="8" fill="#f9a8d4"/>
+      <circle cx="32" cy="72" r="8" fill="#fbcfe8" opacity=".85"/><circle cx="88" cy="72" r="8" fill="#fbcfe8" opacity=".85"/>
+      <path d="M44 34 q16 -12 32 0" stroke="#e8c39a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M60 96 l-7 7 h14 Z" fill="#f472b6"/><path d="M53 103 h14 l-3 13 h-8 Z" fill="#a78bfa"/>
     </svg>
     <div class="speech"><span class="daily-chip" id="dailyChip">✨ Today's little spark</span>
       <div><b id="dailyTitle">One small thing today</b></div>
@@ -405,6 +408,16 @@ h1,h2{color:#43335e;letter-spacing:-.01em}
 <section class="view" id="view-settings">
   <h2>Settings &amp; Privacy</h2><p class="sub">This is a static web page. There is no account, no server database and no tracking in this workspace.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Appearance 🎨</h3>
+      <p>Pick a background colour for your workspace. It is saved in this browser.</p>
+      <div class="row" id="bgSwatches" style="gap:10px;flex-wrap:wrap"></div>
+      <div class="row" style="margin-top:14px;align-items:center">
+        <label style="margin:0">Custom colour</label>
+        <input type="color" id="bgCustom" value="#fdf2f8" style="width:64px;height:42px;padding:2px;cursor:pointer" onchange="setBg(this.value)">
+        <button class="btn soft small" onclick="setBg('')">Reset to default</button>
+      </div>
+    </div>
+
     <div class="card"><h3>Your data</h3><p>Knowledge Cards, routine ticks and playbook progress are stored in this browser's local storage, on this device only. They are not shared with other visitors, and they do not sync across devices — export a backup to move or keep them.</p>
       <div class="row"><button class="btn soft" onclick="exportJSON()">Export JSON</button><button class="btn ghost" onclick="exportMD()">Export Markdown</button><button class="btn danger" onclick="clearAll()">Clear my data</button></div></div>
     <div class="card"><h3>Privacy rules</h3><p>Use fictional or de-identified scenarios. Do not enter real customer names or contacts, internal case IDs, architecture diagrams, unpublished RCA, confidential configuration or logs, or unpublished internal documents. Local storage does not make storing confidential data acceptable — follow your company's data and AI-tool policy.</p></div>
@@ -1114,9 +1127,10 @@ function applyLang(){const dict=uiLang==="ja"?I18N_JA:I18N_EN;
  document.querySelectorAll("[placeholder]").forEach(el=>{const t=el.placeholder.trim();if(dict[t])el.placeholder=dict[t];});
  document.documentElement.lang=uiLang==="ja"?"ja":"en";
  const b=document.getElementById("langToggle");if(b)b.textContent=uiLang==="ja"?"🌐 English":"🌐 日本語";}
-function toggleLang(){uiLang=uiLang==="ja"?"en":"ja";localStorage.setItem("taa-lang",uiLang);applyLang();
+function toggleLang(){uiLang=uiLang==="ja"?"en":"ja";localStorage.setItem("taa-lang",uiLang);if(uiLang==="en"){location.reload();return;}applyLang();
  toast(uiLang==="ja"?"日本語に切り替えました":"Switched to English");}
 document.addEventListener("click",()=>{if(uiLang==="ja")setTimeout(applyLang,60);});
+document.addEventListener("change",()=>{if(uiLang==="ja")setTimeout(applyLang,60);});
 
 /* Daily spark: a reason to open it every day */
 const DAILY=[
@@ -1130,6 +1144,306 @@ const DAILY=[
 (function(){const d=new Date();const i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%DAILY.length;
  const t=document.getElementById("dailyTitle"),m=document.getElementById("dailyMsg");
  if(t)t.textContent=DAILY[i][0];if(m)m.textContent=DAILY[i][1];})();
+/* Full-page Japanese: static UI + preset content */
+Object.assign(I18N_JA,{
+"Appearance 🎨":"外観 🎨","Pick a background colour for your workspace. It is saved in this browser.":"ワークスペースの背景色を選んでください。このブラウザに保存されます。",
+"Custom colour":"カスタムカラー","Reset to default":"デフォルトに戻す","🐶 Your buddy says":"🐶 相棒からのメッセージ",
+"You are doing better than you think":"思っているよりずっと頑張っています",
+"One meeting, one card, one small win at a time. 🐶":"会議1つ、カード1枚、小さな勝利を1つずつ。🐶",
+"Woof! Energy check":"ワン！エネルギーチェック","Drink some water and stretch your shoulders. Then we continue. 💧":"水を飲んで肩を伸ばしましょう。それから続けましょう。💧",
+"Tiny steps, big tail wags":"小さな一歩、大きな尻尾フリフリ","Finish the smallest next step. I will celebrate loudly. 🎉":"一番小さな次のステップを終えましょう。大声でお祝いします。🎉",
+"Curious nose day":"好奇心の鼻の日","Ask one good question today. Answers follow good questions. ✨":"今日、良い質問を1つしましょう。答えは良い質問についてきます。✨",
+"Kindness wins":"優しさが勝つ","A clear, warm update today saves three follow-ups tomorrow. 💌":"今日の明確で温かい連絡が、明日の3回のフォローアップを省きます。💌",
+"Growth looks good on you":"成長が似合っています","Capture one lesson while it is fresh. Future you says thanks. 🌱":"新鮮なうちに学びを1つ記録しましょう。未来のあなたが感謝します。🌱",
+"Rest is also progress":"休息も前進","Close a tab, breathe, then pick one thing. 🍵":"タブを1つ閉じて、深呼吸して、1つ選びましょう。🍵",
+"Tokyo weather report":"東京の天気レポート","Today's mission":"今日のミッション","All done today!":"今日は全部完了！",
+"Every routine item is ticked. Treat yourself — you earned it. 🏆":"ルーティンは全部チェック済み。自分にご褒美をどうぞ。🏆",
+});Object.assign(I18N_JA,{
+"Personal · Local · No login":"個人用・ローカル保存・ログイン不要",
+"Everything you write here is saved only in this browser, on this device. Nothing is uploaded, and no one else can see your workspace.":"ここに書いた内容は、この端末のブラウザにのみ保存されます。アップロードされず、他の人には見えません。",
+"✨ Today's little spark":"✨ 今日の小さなきらめき",
+"Choose a task to get started — the right Skill is matched for you behind the scenes.":"タスクを選んで始めましょう。最適なスキルは自動でマッチングされます。",
+"Start":"スタート","Workflows:":"ワークフロー：","✦ Capture experience":"✦ 経験を記録",
+"View all →":"すべて見る →","View details →":"詳細を見る →","Your Skills":"あなたのスキル","Are on Track!":"順調です！",
+"↗ Keep going! You're doing great.":"↗ その調子！よく頑張っています。",
+"TAA Workspace":"TAAワークスペース",
+"Your TAA copilot for smarter work. Describe a de-identified scenario and get a structured worksheet to use with your AI assistant.":"より賢く働くためのTAAコパイロット。匿名化したシナリオを入力すると、AIアシスタントで使える構造化ワークシートが得られます。",
+"Prepare a customer":"顧客オンボーディングの","onboarding plan":"計画を準備","Draft a professional":"プロフェッショナルな","customer email":"顧客メールを作成",
+"Check Go-Live":"Go-Liveの","readiness":"準備状況を確認","Search my":"ナレッジを","knowledge":"検索","Run a":"プレイブックを","Playbook":"実行",
+"Capture":"経験を","experience":"記録","Copy worksheet":"ワークシートをコピー",
+"Support the customer at every stage — prepare, communicate, advise, and capture what you learn. Use de-identified details only.":"すべての段階で顧客をサポート：準備・コミュニケーション・助言・学びの記録。匿名化した情報のみ使用してください。",
+"Pre-Onboarding":"オンボーディング前","Understand the background, objectives and stakeholders before the first meeting.":"初回会議の前に、背景・目的・関係者を理解しましょう。",
+"Prepare brief":"ブリーフを準備","Onboarding":"オンボーディング",
+"Kickoff, discovery questions, service introduction and an agreed action plan.":"キックオフ、ヒアリング、サービス紹介、合意したアクションプラン。",
+"Run onboarding skill":"オンボーディングスキルを実行","Go-Live":"Go-Live",
+"Readiness on evidence: outstanding items, risks, owners and the first 30 days.":"根拠に基づく準備確認：未完了項目、リスク、担当者、最初の30日。",
+"Check readiness":"準備状況を確認","Ongoing Advisory":"継続的アドバイザリー",
+"Proactive recommendations, risk prevention and value-added activities.":"プロアクティブな提案、リスク予防、付加価値活動。",
+"Analyze a scenario":"シナリオ分析","Business Review":"ビジネスレビュー",
+"Outcomes, adoption, roadmap and next value opportunities. QBR skill coming later.":"成果、活用状況、ロードマップ、次の価値機会。QBRスキルは今後追加予定。",
+"Review knowledge":"ナレッジを確認",
+"The workflow engine. Pick a Skill, describe a de-identified scenario, and get a structured worksheet you can copy into your AI assistant of choice — or work through directly. Facts, assumptions and missing information are always kept separate.":"ワークフローエンジン。スキルを選び、匿名化したシナリオを入力すると、AIアシスタントにコピーできる構造化ワークシートが得られます。事実・前提・不足情報は常に分けて扱います。",
+"What do I know? Every card carries its source type — AI suggestions are never labelled Official SOP.":"何を知っている？すべてのカードにソース種別が付きます。AI提案が公式SOPと表示されることはありません。",
+"+ Capture knowledge":"＋ ナレッジを記録","Export JSON":"JSONをエクスポート","Export Markdown":"Markdownをエクスポート","Import JSON":"JSONをインポート",
+"How should I do it? Create your own from a template, run the checklist, reuse it next time.":"どう進める？テンプレートから作成し、チェックリストを実行して、次回も再利用しましょう。",
+"Communication Copilot":"コミュニケーション・コパイロット",
+"Draft enterprise-ready messages in English, Japanese or Chinese. This builds a clean structure from your facts — it never invents commitments, dates or root causes. Anything unconfirmed stays marked":"英語・日本語・中国語で企業向けメッセージを作成します。事実から構成し、約束・日付・根本原因を捏造しません。未確認事項は次のマークのまま残ります：",
+"[to confirm]":"[要確認]","Message type":"メッセージ種別","Customer email":"顧客メール","Short chat message":"短いチャットメッセージ",
+"Customer update":"顧客アップデート","Follow-up email":"フォローアップメール","Difficult conversation":"難しい会話",
+"Internal stakeholder update":"社内関係者へのアップデート","Language":"言語","English":"英語","Tone":"トーン",
+"Professional":"プロフェッショナル","Friendly":"フレンドリー","Formal":"フォーマル","Concise":"簡潔","Executive-level":"エグゼクティブ向け",
+"Objective":"目的","— what should the reader know / do after reading?":"— 読後に相手に知ってほしい／してほしいこと",
+"Confirmed facts":"確認済みの事実","— only facts you can stand behind, one per line":"— 確証のある事実のみ、1行に1つ",
+"Next step & owner":"次のステップと担当者","— leave blank if unconfirmed":"— 未確認の場合は空欄",
+"Draft message":"メッセージを作成",
+"Check before sending: names, dates, and every promise. If a line says [to confirm], confirm it first — do not send the placeholder.":"送信前に名前・日付・約束をすべて確認してください。[要確認] の行は先に確認し、そのまま送らないでください。",
+"Move from support thinking to advisory thinking. Separate what you know from what you assume before you recommend anything.":"サポート思考からアドバイザリー思考へ。提案の前に、知っていることと推測を分けましょう。",
+"— de-identified scenario":"— 匿名化したシナリオ","Known facts":"既知の事実","— one per line":"— 1行に1つ",
+"Assumptions":"前提・推測","— things you believe but have not confirmed":"— 信じているが未確認のこと",
+"Missing information":"不足情報","— what you still need to ask":"— まだ確認が必要なこと","Potential risks":"潜在的リスク",
+"Build advisory worksheet":"アドバイザリーワークシートを作成","Copy":"コピー",
+"Score = 60% your self-assessment + 40% evidence (cards, playbooks, practice). Move the slider as you grow; add evidence notes below.":"スコア＝自己評価60%＋実績（カード・プレイブック・練習）40%。成長に合わせてスライダーを動かし、下に根拠を記入してください。",
+"A monthly review built from your cards, completed playbooks, practice and self-assessment.":"カード、完了したプレイブック、練習、自己評価から作成する月次レビューです。",
+"This is a static web page. There is no account, no server database and no tracking in this workspace.":"これは静的ウェブページです。アカウントもサーバーデータベースもトラッキングもありません。",
+"Your data":"あなたのデータ",
+"Knowledge Cards, routine ticks and playbook progress are stored in this browser's local storage, on this device only. They are not shared with other visitors, and they do not sync across devices — export a backup to move or keep them.":"ナレッジカード、ルーティンのチェック、プレイブックの進捗は、この端末のブラウザのローカルストレージにのみ保存されます。他の訪問者と共有されず、端末間で同期もされません。移動・保管にはバックアップをエクスポートしてください。",
+"Clear my data":"データを削除","Privacy rules":"プライバシールール",
+"Use fictional or de-identified scenarios. Do not enter real customer names or contacts, internal case IDs, architecture diagrams, unpublished RCA, confidential configuration or logs, or unpublished internal documents. Local storage does not make storing confidential data acceptable — follow your company's data and AI-tool policy.":"架空または匿名化したシナリオを使用してください。実際の顧客名・連絡先、社内ケースID、構成図、未公開のRCA、機密設定・ログ、未公開の社内文書は入力しないでください。ローカル保存でも機密データの保管は認められません。会社のデータ・AIツールポリシーに従ってください。",
+"Roadmap":"ロードマップ","V1 · TAA Workspace":"V1・TAAワークスペース",
+"— Skills Library, Knowledge Base, Playbooks (you are here).":"— スキルライブラリ、ナレッジベース、プレイブック（現在地）。",
+"V2 · Support Engineer Workspace":"V2・サポートエンジニア・ワークスペース",
+"V3 · Technical Consultant Workspace":"V3・テクニカルコンサルタント・ワークスペース",
+"Coming later: AI assistance that reads your Skill + knowledge, QBR preparation, health reviews and proactive value-added planning.":"今後：スキルとナレッジを読むAI支援、QBR準備、ヘルスレビュー、プロアクティブな付加価値計画。",
+"Automated reports, customer management and task management are intentionally not built — your team tools already own those. V1 focuses on Knowledge Base, Playbooks, AI Assistant and Knowledge Capture.":"自動レポート、顧客管理、タスク管理は意図的に作っていません。チームツールが担う領域です。V1はナレッジベース、プレイブック、AIアシスタント、ナレッジキャプチャに集中します。",
+"About":"概要",
+"My TAA Workspace helps Technical Account Advisors think, prepare, communicate and deliver customer value — and turn experience into a reusable personal method. It does not replace your team's account, case or to-do tools.":"My TAA Workspaceは、テクニカルアカウントアドバイザーが考え、準備し、伝え、顧客価値を届け、経験を再利用可能な個人の方法に変えるためのものです。チームのアカウント・ケース・To-doツールの代替ではありません。",
+"My TAA Workspace · Your personal workspace for smarter technical advisory.":"My TAA Workspace・より賢いテクニカルアドバイザリーのための個人ワークスペース。",
+"Free to use and share. Your entries never leave your browser. Please keep customer-confidential information out of this page.":"無料で利用・共有できます。入力内容がブラウザの外に出ることはありません。顧客の機密情報はこのページに入力しないでください。",
+"Capture knowledge":"ナレッジを記録","Quick capture":"クイックキャプチャ","— paste a raw note, then structure it":"— メモを貼り付けて整理",
+"Draft only — you confirm before saving.":"下書きのみ。保存前に確認してください。",
+"— key learning + recommended practice":"— 重要な学び＋推奨プラクティス",
+"— wording or a real (de-identified) example":"— 言い回しや実際の（匿名化した）例",
+"— comma separated":"— カンマ区切り","Verification status":"検証状態",
+"Verified by experience":"経験で検証済み","Verified against official source":"公式ソースで検証済み","Save card":"カードを保存",
+"Start from template":"テンプレートから開始","Blank playbook":"空白のプレイブック",
+"Customer Onboarding template":"顧客オンボーディング・テンプレート","Go-Live Readiness template":"Go-Live準備テンプレート",
+"Business Review / QBR template":"ビジネスレビュー／QBRテンプレート","Escalation template":"エスカレーション・テンプレート",
+"Name":"名前","When to use":"使用タイミング","Steps":"ステップ",
+"— one step per line, these become the checklist":"— 1行に1ステップ、チェックリストになります",
+"SOP source":"SOPソース","— one per line, e.g. Kickoff Agenda":"— 1行に1つ（例：キックオフアジェンダ）",
+"Common mistakes":"よくあるミス","Save Playbook":"プレイブックを保存",
+/* categories, routine, milestones */
+"Case & Escalation":"ケースとエスカレーション","Customer Management":"顧客管理","Value Creation":"価値創造",
+"Review today's meetings":"今日の会議を確認","Prepare customer discussions":"顧客との議論を準備",
+"Review important follow-ups":"重要なフォローアップを確認","Check personal notes":"個人メモを確認",
+"End-of-day reflection — capture one card":"一日の振り返り：カードを1枚記録",
+"First Customer Onboarding":"初めての顧客オンボーディング","First Technical Advisory Session":"初めてのテクニカルアドバイザリー",
+"Lead a Customer Workshop":"顧客ワークショップを主導","First Go-Live":"初めてのGo-Live","First Escalation Handled":"初めてのエスカレーション対応",
+"Evidence / example case (de-identified)":"根拠・事例（匿名化）",
+"Your timeline starts now — capture a card, run a Playbook or practice a Skill and it will be recorded here.":"タイムラインはここから始まります。カードの記録、プレイブックの実行、スキルの練習がここに残ります。",
+/* seed cards */
+"Confirm technical + business contacts early":"技術担当とビジネス担当を早めに確認",
+"Confirm both the technical contact and the business contact, their responsibilities and preferred channel during Onboarding. Missing either one causes communication delay later, especially around Go-Live and escalations.":"オンボーディング中に技術担当とビジネス担当の両方、その責任範囲と希望する連絡手段を確認しましょう。どちらか欠けると、特にGo-Liveやエスカレーション時に連絡の遅れにつながります。",
+"Unknown is not completed":"不明は完了ではない",
+"In a readiness review, an area with no information is Outstanding, not Completed. Declaring readiness on missing evidence transfers the risk to the customer relationship.":"準備レビューでは、情報のない領域は「完了」ではなく「未完了」です。根拠なしに準備完了と宣言すると、リスクは顧客との関係に移ります。",
+"Purpose first, then facts, then next step":"目的、事実、次のステップの順に",
+"Enterprise-ready structure: one-line purpose, confirmed facts, customer impact, what we are doing, owner + next step + timing (only if confirmed). Never promise unconfirmed dates, root causes or roadmap items.":"企業向けの構成：一行の目的、確認済みの事実、顧客への影響、対応内容、担当者＋次のステップ＋時期（確認済みの場合のみ）。未確認の日付・根本原因・ロードマップを約束しないこと。",
+"Separate facts, assumptions, missing information":"事実・前提・不足情報を分ける",
+"Before recommending, write three lists: Known Facts, Assumptions, Missing Information. Most weak advisory answers come from treating an assumption as a fact.":"提案の前に3つのリストを書きましょう：既知の事実、前提、不足情報。弱い助言の多くは、前提を事実として扱うことから生まれます。",
+"Capture one card after every customer meeting":"顧客会議のたびにカードを1枚記録",
+"After a customer meeting, capture one Knowledge Card while memory is fresh: situation, key learning, recommended practice. Small, regular capture beats occasional big write-ups.":"顧客会議の後は、記憶が新しいうちにナレッジカードを1枚記録しましょう：シチュエーション、重要な学び、推奨プラクティス。小さな定期的な記録は、たまの大きなまとめより優れています。",
+"Customer is unhappy with case progress":"顧客がケースの進捗に不満",
+"Acknowledge impact first, state confirmed facts, explain what is being done, give the next update time you can keep.":"まず影響を認め、確認済みの事実を述べ、対応内容を説明し、守れる次回連絡時刻を伝えましょう。",
+"1. Acknowledge impact and frustration":"1. 影響と不満を認める","2. Separate confirmed facts from what is still unknown":"2. 確認済みの事実と不明点を分ける",
+"3. State current actions and owner":"3. 現在の対応と担当者を伝える","4. Commit to a next update time, then keep it":"4. 次回連絡時刻を約束し、守る",
+"Do not promise a root cause or fix date you cannot confirm. Silence makes it worse than bad news.":"確認できない根本原因や修正日を約束しないこと。沈黙は悪い知らせより事態を悪化させます。",
+"I understand the delay is affecting your team. Here is what we have confirmed so far, what we are doing next, and I will update you again by [time].":"遅延が貴チームに影響していることを理解しております。これまでに確認できたこと、次の対応をお伝えし、[時刻]までに再度ご連絡いたします。",
+"How to communicate technical delays":"技術的な遅延の伝え方",
+"Explain the reason category, customer impact, mitigation and next checkpoint — early, not at the deadline.":"理由の分類、顧客への影響、緩和策、次のチェックポイントを、期限ではなく早めに説明しましょう。",
+"Notify early, explain impact, offer mitigation, set the next checkpoint.":"早めに知らせ、影響を説明し、緩和策を提示し、次のチェックポイントを設定する。",
+"Never let the customer discover the delay themselves.":"顧客が自分で遅延に気づく事態は避けましょう。",
+"The investigation needs more time because [reason]. Impact: [impact]. Next update: [time].":"調査には[理由]のため追加の時間が必要です。影響：[影響]。次回連絡：[時刻]。",
+"How to explain a complex technical issue":"複雑な技術課題の説明方法",
+"Start with impact and analogy, then mechanism, then options. Check understanding before detail.":"影響と例えから始め、仕組み、選択肢の順に。詳細の前に理解を確認しましょう。",
+"Impact first, one analogy, then the mechanism in plain words, then choices.":"影響を先に、例えを1つ、平易な言葉で仕組み、そして選択肢。",
+"Avoid jargon; do not hide uncertainty behind complexity.":"専門用語を避け、不確実性を複雑さで隠さないこと。",
+"Think of it as [analogy]. That is why [impact], and our options are [A/B].":"[例え]のようなものとお考えください。そのため[影響]となり、選択肢は[A/B]です。",
+"When to involve Support Engineers":"サポートエンジニアを巻き込むタイミング",
+"Involve Support when impact is high, investigation stalls, or specialised depth is needed — with a clear summary ready.":"影響が大きい、調査が停滞している、専門的な深さが必要な場合は、明確な要約を用意してサポートを巻き込みましょう。",
+"Prepare impact, timeline, what was tried, and the exact ask before escalating.":"エスカレーション前に、影響、経緯、試したこと、正確な依頼内容を用意する。",
+"Escalation without a summary slows everyone down.":"要約のないエスカレーションは全員を遅らせます。",
+"Impact, timeline, steps tried, current hypothesis, specific request.":"影響、経緯、試した手順、現在の仮説、具体的な依頼。",
+"How to coordinate an escalation":"エスカレーションの調整方法",
+"One owner, one update cadence, one shared fact list. Keep customer and internal views consistent.":"担当者は1人、連絡頻度は1つ、共有する事実リストは1つ。顧客向けと社内の見解を一致させましょう。",
+"Name the owner, agree update cadence, maintain confirmed-facts list.":"担当者を決め、連絡頻度に合意し、確認済み事実リストを維持する。",
+"Inconsistent updates destroy trust faster than the issue itself.":"一貫性のない連絡は、問題そのものより早く信頼を壊します。",
+"Owner: [name]. Updates every [cadence]. Confirmed facts: [...].":"担当者：[名前]。連絡頻度：[頻度]。確認済みの事実：[...]。",
+"How to follow up on pending investigations":"調査中の案件のフォローアップ方法",
+"A no-news update on schedule is still an update. Restate status, next step and next checkpoint.":"進展がなくても、予定通りの連絡は立派なアップデートです。状況、次のステップ、次のチェックポイントを再確認しましょう。",
+"Update on schedule even without progress; restate next checkpoint.":"進展がなくても予定通り連絡し、次のチェックポイントを伝える。",
+"Do not invent progress to fill the silence.":"沈黙を埋めるために進展を捏造しないこと。",
+"No new findings yet. Next step is [step]; I will update again by [time].":"まだ新しい発見はありません。次のステップは[ステップ]で、[時刻]までに再度ご連絡いたします。",
+"How to identify proactive opportunities":"プロアクティブな機会の見つけ方",
+"Look for repeated pain, unused features, upcoming changes and risk patterns in the customer's environment.":"顧客環境における繰り返しの課題、未使用機能、今後の変更、リスクパターンを探しましょう。",
+"Review incidents, adoption gaps and upcoming changes; pick one small win first.":"インシデント、活用のギャップ、今後の変更を確認し、まず小さな成功を1つ選ぶ。",
+"Tie every suggestion to a customer outcome, not a feature list.":"すべての提案を機能リストではなく顧客の成果に結びつけること。",
+"We noticed [pattern]. A small change could [outcome]. Shall we try it?":"[パターン]に気づきました。小さな変更で[成果]が得られるかもしれません。試してみませんか？",
+"How to prepare a technical workshop":"テクニカルワークショップの準備方法",
+"Define audience, outcome and pre-work first; design exercises around the customer's real scenarios.":"まず対象者、成果、事前課題を定義し、顧客の実際のシナリオを中心に演習を設計しましょう。",
+"Outcome, audience, agenda, hands-on exercise, follow-up actions.":"成果、対象者、アジェンダ、ハンズオン演習、フォローアップアクション。",
+"A workshop without a decision or artefact at the end is just a presentation.":"最後に決定や成果物のないワークショップは、ただのプレゼンテーションです。",
+"By the end, we will have decided [decision] and agreed [actions].":"終了までに[決定]を決め、[アクション]に合意します。",
+"How to recommend product best practices":"製品ベストプラクティスの推奨方法",
+"Connect the practice to the customer's risk or goal, show trade-offs, start with a pilot.":"プラクティスを顧客のリスクや目標に結びつけ、トレードオフを示し、パイロットから始めましょう。",
+"Risk/goal first, trade-offs honest, pilot small, measure.":"リスク・目標を先に、トレードオフは正直に、パイロットは小さく、測定する。",
+"Best practice is not one-size-fits-all; context decides.":"ベストプラクティスは万能ではありません。文脈が決めます。",
+"Given [goal], we recommend [practice]. Trade-off: [trade-off]. Pilot: [scope].":"[目標]を踏まえ、[プラクティス]を推奨します。トレードオフ：[トレードオフ]。パイロット：[範囲]。",
+"Customer Communication Playbook":"顧客コミュニケーション・プレイブック","Escalation Playbook":"エスカレーション・プレイブック",
+"Go-Live Readiness Playbook":"Go-Live準備プレイブック","Customer Onboarding Playbook":"顧客オンボーディング・プレイブック",
+"Technical investigation is delayed":"技術調査が遅延している","Explaining complexity to a non-technical stakeholder":"非技術系の関係者への複雑な説明",
+"Deciding whether to escalate to Support":"サポートへエスカレーションするか判断中","Coordinating an active escalation":"進行中のエスカレーションを調整中",
+"Investigation pending with no news":"進展のない調査中","Looking for value-added opportunities":"付加価値の機会を探している",
+"Preparing a customer workshop":"顧客ワークショップを準備中","Recommending best practices":"ベストプラクティスを推奨中",
+"Go-Live readiness review":"Go-Live準備レビュー","Customer email / update":"顧客メール／アップデート",
+"Technical advisory":"テクニカルアドバイザリー","End of day / weekly routine":"一日の終わり／週次ルーティン",
+"stakeholder, onboarding, communication":"関係者、オンボーディング、コミュニケーション","readiness, risk":"準備、リスク",
+"email, structure":"メール、構成","analysis, advisory":"分析、アドバイザリー","habit, capture":"習慣、記録",
+"communication, escalation, follow-up":"コミュニケーション、エスカレーション、フォローアップ",
+"communication, delay":"コミュニケーション、遅延","communication, technical":"コミュニケーション、技術",
+"escalation, support":"エスカレーション、サポート","escalation, coordination":"エスカレーション、調整",
+"follow-up, investigation":"フォローアップ、調査","proactive, value":"プロアクティブ、価値",
+"workshop, technical":"ワークショップ、技術","best-practice, advisory":"ベストプラクティス、アドバイザリー",
+/* playbooks */
+"Kickoff Agenda":"キックオフアジェンダ","Customer Introduction":"顧客紹介","Information Collection Template":"情報収集テンプレート",
+"Go-Live Confirmation Email":"Go-Live確認メール","First 30 Days Plan":"最初の30日計画","Readiness Summary":"準備状況サマリー",
+"Progress Update Email":"進捗報告メール","Delay Notification":"遅延通知","Escalation Summary":"エスカレーション要約",
+"Internal Handover Note":"社内引き継ぎメモ",
+"Confirm technical + business contacts in the first meeting; missing either one delays everything later.":"初回会議で技術担当とビジネス担当を確認しましょう。どちらか欠けると後すべてが遅れます。",
+"Unknown is not completed. Test the escalation path, do not just list it.":"不明は完了ではありません。エスカレーションパスは列挙するだけでなくテストしましょう。",
+"A no-news update on schedule beats silence. Never promise a root cause or date you cannot confirm.":"進展がなくても予定通りの連絡は沈黙に勝ります。確認できない根本原因や日付を約束しないこと。",
+"Escalation without impact, timeline and a specific ask slows everyone down.":"影響・経緯・具体的な依頼のないエスカレーションは全員を遅らせます。",
+"Communicate status, delays and next steps so the customer always knows where things stand.":"状況、遅延、次のステップを伝え、顧客が常に現状を把握できるようにしましょう。",
+"Any customer update, delay, follow-up or difficult message.":"顧客へのアップデート、遅延、フォローアップ、難しいメッセージ全般。",
+"Coordinate an escalation with one owner, one cadence and one shared fact list.":"担当者1人、連絡頻度1つ、共有事実リスト1つでエスカレーションを調整しましょう。",
+"High impact, stalled investigation, or specialised depth is needed.":"影響が大きい、調査が停滞、専門的な深さが必要な場合。",
+"Confirm the facts: what is known, unknown, and being done":"事実を確認：既知・不明・対応中",
+"State customer impact plainly":"顧客への影響を率直に伝える","Name the owner and next action":"担当者と次のアクションを明示",
+"Commit to a next update time you can keep":"守れる次回連絡時刻を約束","Send, then log what was promised":"送信後、約束した内容を記録",
+"Waiting for good news before updating; inventing progress to fill silence.":"良い知らせを待ってから連絡すること、沈黙を埋めるために進展を捏造すること。",
+"Prepare impact, timeline and steps already tried":"影響、経緯、試した手順を用意",
+"State the specific ask of Support Engineers":"サポートエンジニアへの具体的な依頼を明示",
+"Name one owner and update cadence":"担当者を1人決め、連絡頻度を決める",
+"Keep customer and internal facts consistent":"顧客向けと社内の事実を一致させる",
+"Close the loop with lessons learned":"教訓を記録して締めくくる",
+"Escalating without a summary; inconsistent updates to customer vs internal team.":"要約なしのエスカレーション、顧客と社内で一貫しない連絡。",
+"Review customer background; list known vs unknown":"顧客の背景を確認し、既知と不明をリスト化",
+"Identify business objectives and success criteria to confirm":"確認すべきビジネス目標と成功基準を特定",
+"Prepare Discovery Questions (business / technical / stakeholders / risks)":"ヒアリング項目を準備（ビジネス／技術／関係者／リスク）",
+"Prepare Meeting Agenda with owners and time boxes":"担当者と時間配分のある会議アジェンダを準備",
+"Conduct Onboarding; confirm technical + business contacts and channels":"オンボーディングを実施し、技術・ビジネス担当と連絡手段を確認",
+"Document outcomes the same day; capture one Knowledge Card":"成果を当日に記録し、ナレッジカードを1枚作成",
+"Send follow-up: decisions, owners, next steps":"フォローアップを送信：決定事項、担当者、次のステップ",
+"Review outstanding items weekly until Go-Live review":"Go-Liveレビューまで未完了項目を週次で確認",
+"Treating assumptions as facts · introducing the service before understanding objectives · leaving without owners and dates.":"前提を事実として扱うこと、目標を理解する前にサービスを紹介すること、担当者と日付なしで終わること。",
+"Review each readiness area: Confirmed / Partial / Unknown":"各準備領域を確認：確認済み／一部／不明",
+"Split Completed vs Outstanding (Unknown = Outstanding)":"完了と未完了を分ける（不明＝未完了）",
+"Identify blockers and customer impact":"ブロッカーと顧客への影響を特定",
+"Assign an owner and dependency to every outstanding item":"すべての未完了項目に担当者と依存関係を割り当て",
+"Agree gap-remediation order, blockers first":"ギャップ解消の順序に合意、ブロッカーを優先",
+"Confirm the official approval path against actual company process":"公式承認パスを実際の会社プロセスと照合",
+"Send Go-Live summary + confirmation; start First 30 Days Plan":"Go-Liveサマリーと確認を送信し、最初の30日計画を開始",
+"Declaring Ready to keep the schedule · listing contacts who never replied · ownerless 'minor' items.":"スケジュールを守るために準備完了と宣言すること、返信のない連絡先を挙げること、担当者のいない「小さな」項目。",
+"Move to ongoing service only on evidence, with gaps and owners explicit.":"根拠に基づいてのみ継続サービスへ移行し、ギャップと担当者を明確にしましょう。",
+"Onboarding nearing completion; before planned Go-Live.":"オンボーディング完了が近い時期、予定されたGo-Liveの前。",
+/* daily spark */
+"One small thing today":"今日の小さな一歩","Capture one tiny lesson. Future you says thanks. 🐾":"小さな学びを1つ記録しましょう。未来のあなたが感謝します。🐾",
+"Tiny win day":"小さな勝利の日","Finish one checklist step. Small done beats big planned. 🌸":"チェックリストを1つ終えましょう。小さな完了は大きな計画に勝ります。🌸",
+"Curiosity day":"好奇心の日","Ask one good question in your next meeting. ✨":"次の会議で良い質問を1つしましょう。✨",
+"Kindness day":"優しさの日","Send one clear, warm update before anyone has to ask. 💌":"聞かれる前に、明確で温かいアップデートを1つ送りましょう。💌",
+"Growth day":"成長の日","Move one self-assessment slider honestly. Look how far you've come. 🌱":"自己評価のスライダーを正直に1つ動かしましょう。ここまで来た道のりを見てください。🌱",
+"Playbook day":"プレイブックの日","Turn one repeated task into a Playbook step. Future Mondays get easier. 📒":"繰り返しの作業を1つプレイブックのステップにしましょう。未来の月曜が楽になります。📒",
+"Rest is work too":"休息も仕事のうち","Close the tabs, breathe, then pick the one next step. 🍵":"タブを閉じて、深呼吸して、次の1ステップを選びましょう。🍵",
+/* guided + misc dynamic */
+"Generate now":"今すぐ生成","Skip":"スキップ","Continue":"続ける","Back":"戻る","Refine your result":"結果を調整",
+"Tone":"トーン","Length":"長さ","What should be improved?":"何を改善しますか？","Apply changes":"変更を適用",
+"Balanced":"バランス","Shorter":"短め","Detailed":"詳しく","More enterprise-ready":"より企業向けに",
+"Clearer next steps":"次のステップを明確に","Less formal":"少しカジュアルに","More customer-focused":"より顧客中心に",
+"Save to Knowledge Base":"ナレッジベースに保存","Save as my template":"マイテンプレートとして保存",
+"Draft ready":"下書き準備完了","What I understand":"理解した内容","Generate my preparation":"準備資料を生成",
+"Relevant Situation Cards":"関連シチュエーションカード","Playbook called:":"呼び出したプレイブック：",
+"No matching cards yet — capture one after this.":"一致するカードはまだありません。終わったら記録しましょう。",
+"Review and edit before sending — nothing is sent for you.":"送信前に確認・編集してください。自動送信はされません。",
+"Scenario for a draft, e.g. follow up after kickoff":"下書きのシナリオ（例：キックオフ後のフォローアップ）",
+"Add a milestone...":"マイルストーンを追加...","Evidence / example case (de-identified)":"根拠・事例（匿名化）",
+"Step by step, what should I do?":"ステップごとに、何をすべきですか？","What must I watch out for?":"何に注意すべきですか？",
+"e.g. Customer Communication Playbook":"例：顧客コミュニケーション・プレイブック",
+"I need to follow up with a customer regarding a delayed technical investigation.":"遅延している技術調査について、顧客にフォローアップする必要があります。",
+"Describe what you need in your own words…":"必要なことを自由に入力してください…",
+"Search anything...":"何でも検索...","Search title, content, tags...":"タイトル・内容・タグを検索..."
+});
+/* partial replacements for composite strings */
+const I18N_PARTIAL=[
+["SOP — Objective:","SOP — 目的："],["When:","タイミング："],["Common mistakes:","よくあるミス："],
+["Tips & Lessons Learned:","Tips・教訓："],["Related Playbook:","関連プレイブック："],
+["Recommended Approach:","推奨アプローチ："],["Key Considerations:","注意点："],["Example:","例："],
+["Situation:","シチュエーション："],[" done"," 完了"],["Seed","サンプル"],["My Playbook","マイプレイブック"],
+["Step ","ステップ "],[" of "," / "],["Remembered:","記憶済み："],["Template:","テンプレート："],
+["Lifecycle Stage:","ライフサイクル段階："],["Skill:","スキル："],["Task:","タスク："],
+["One thing I'd like to clarify","確認したいことが1つあります"],["Based on your cards:","あなたのカードに基づく："]
+];
+const _applyLangBase=applyLang;
+applyLang=function(){_applyLangBase();
+ if(uiLang!=="ja")return;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{let v=n.nodeValue;let changed=false;
+  I18N_PARTIAL.forEach(([en,ja])=>{if(v.includes(en)){v=v.split(en).join(ja);changed=true;}});
+  if(changed)n.nodeValue=v;});};
+
+/* Background colour picker */
+const BG_PRESETS=[["Sakura pink","#fdf2f8"],["Sky blue","#e0f2fe"],["Mint","#dcfce7"],["Lavender","#ede9fe"],
+ ["Cream","#fef3c7"],["Peach","#ffedd5"],["Rose","#ffe4e6"],["Cloud grey","#f1f5f9"]];
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
+ r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+ return "#"+((r<<16)|(g<<8)|b).toString(16).padStart(6,"0");}
+function setBg(color){if(color)localStorage.setItem("taa-bg",color);else localStorage.removeItem("taa-bg");applyBg();
+ toast(color?"Background updated 🎨":"Background reset");}
+function applyBg(){const c=localStorage.getItem("taa-bg");
+ document.body.style.background=c?`linear-gradient(160deg, ${shade(c,14)} 0%, ${c} 45%, ${shade(c,-16)} 100%) fixed`:"";
+ const inp=document.getElementById("bgCustom");if(inp&&c)inp.value=c;}
+(function(){const wrap=document.getElementById("bgSwatches");if(!wrap)return;
+ wrap.innerHTML=BG_PRESETS.map(([name,c])=>`<button title="${name}" onclick="setBg('${c}')"
+  style="width:52px;height:52px;border-radius:18px;border:3px solid #fff;background:${c};box-shadow:0 6px 16px rgba(0,0,0,.14);cursor:pointer"></button>`).join("");
+ applyBg();})();
+
+/* Dog mascot: random speech — encouragement, weather, today's tasks */
+const DOG_LINES=[
+ ["You are doing better than you think","One meeting, one card, one small win at a time. 🐶"],
+ ["Woof! Energy check","Drink some water and stretch your shoulders. Then we continue. 💧"],
+ ["Tiny steps, big tail wags","Finish the smallest next step. I will celebrate loudly. 🎉"],
+ ["Curious nose day","Ask one good question today. Answers follow good questions. ✨"],
+ ["Kindness wins","A clear, warm update today saves three follow-ups tomorrow. 💌"],
+ ["Growth looks good on you","Capture one lesson while it is fresh. Future you says thanks. 🌱"],
+ ["Rest is also progress","Close a tab, breathe, then pick one thing. 🍵"]];
+let dogWeather=null;
+async function fetchDogWeather(){try{
+ const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=35.68&longitude=139.69&current=temperature_2m,weather_code&timezone=Asia%2FTokyo");
+ const d=await r.json();const t=Math.round(d.current.temperature_2m);const code=d.current.weather_code;
+ const desc=code===0?"sunny ☀️":code<=3?"partly cloudy 🌤️":code<=48?"foggy 🌫️":code<=67?"rainy 🌧️":code<=77?"snowy ❄️":"stormy ⛈️";
+ dogWeather=["Tokyo weather report",`It is ${t}°C and ${desc} in Tokyo right now. Dress kindly for yourself.`];
+}catch(e){dogWeather=null;}}
+function dogSpeak(){const pool=[...DOG_LINES];
+ try{const checks=(state.routine&&state.routine.checks)||{};const left=ROUTINE.filter((r,i)=>!checks[i]);
+  pool.push(left.length?["Today's mission",`Still on today's list: ${left[0]}. ${left.length} item${left.length>1?"s":""} to go — you have got this! 🐾`]
+   :["All done today!","Every routine item is ticked. Treat yourself — you earned it. 🏆"]);}catch(e){}
+ if(dogWeather)pool.push(dogWeather);
+ const [title,msg]=pool[Math.floor(Math.random()*pool.length)];
+ const t=document.getElementById("dailyTitle"),m=document.getElementById("dailyMsg"),c=document.getElementById("dailyChip");
+ if(t)t.textContent=title;if(m)m.textContent=msg;if(c)c.textContent="🐶 Your buddy says";
+ const dog=document.getElementById("mascotDog");if(dog){dog.style.transform="scale(1.12) rotate(-3deg)";
+  setTimeout(()=>dog.style.transform="",260);}
+ if(uiLang==="ja")setTimeout(applyLang,30);}
+fetchDogWeather().then(()=>dogSpeak());
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();renderGrowth();}
 renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
