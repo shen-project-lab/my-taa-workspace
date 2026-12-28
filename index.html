@@ -153,9 +153,9 @@ nav button.active .ic{color:#2563eb}
 .ask-row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dbeafe;border-radius:999px;padding:6px 6px 6px 20px;margin-top:16px;box-shadow:0 8px 24px rgba(30,64,175,.07)}
 .ask-row input{border:0;box-shadow:none!important;flex:1;padding:10px 0}
 .ask-row button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer}
-.template-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.template-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;width:100%}
 .template-row span{font-size:13px;color:var(--muted);font-weight:600}
-.template-row button{border:1px solid #dbeafe;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:#1d4ed8}
+.template-row button{flex:0 0 auto;border:1px solid #dbeafe;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:#1d4ed8}
 .template-row button:hover{background:#eff6ff}
 .guided{margin-top:18px;background:rgba(255,255,255,.97);border:1px solid #bfdbfe;border-radius:24px;padding:24px;box-shadow:0 16px 36px rgba(30,64,175,.10)}
 .understood{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
@@ -199,7 +199,7 @@ nav button.active .ic{color:#2563eb}
 
   
   <div class="ask-row"><span style="color:#2563eb">✦</span><input type="text" id="askInput" placeholder="Or just ask AI — e.g. I have a customer kickoff next week..."><button onclick="askAI()">Start</button></div>
-  <div class="template-row" id="templateRow"><span>Workflows:</span></div>
+  <div class="template-row" id="templateRow"><span>Workflows:</span><button onclick="applyTemplate(0)">Standard Onboarding</button><button onclick="applyTemplate(1)">Fast-track Go-Live</button><button onclick="applyTemplate(2)">Japanese Customer Email</button><button onclick="applyTemplate(3)">Technical Deep Dive</button></div>
   <div class="guided" id="guidedPanel" style="display:none"></div>
 
   <div class="home-grid">
@@ -711,7 +711,7 @@ function saveGuidedCard(){const f=FLOWS[guided.task];
 function saveGuidedTemplate(){ensurePrefs();const name=FLOWS[guided.task].title+" (mine)";
  state.templates.push({name,task:guided.task,answers:{...guided.answers}});save();renderTemplates();toast("Template saved — find it under Workflows");}
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
-renderAll();initHome();renderTemplates();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
+renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
 </body>
 </html>
