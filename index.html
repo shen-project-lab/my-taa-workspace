@@ -449,7 +449,17 @@ const PLAYBOOKS=[
   mistakes:"Treating assumptions as facts · introducing the service before understanding objectives · leaving without owners and dates."},
  {id:"pb-golive",name:"Go-Live Readiness Playbook",objective:"Move to ongoing service only on evidence, with gaps and owners explicit.",when:"Onboarding nearing completion; before planned Go-Live.",
   steps:["Review each readiness area: Confirmed / Partial / Unknown","Split Completed vs Outstanding (Unknown = Outstanding)","Identify blockers and customer impact","Assign an owner and dependency to every outstanding item","Agree gap-remediation order, blockers first","Confirm the official approval path against actual company process","Send Go-Live summary + confirmation; start First 30 Days Plan"],
-  mistakes:"Declaring Ready to keep the schedule · listing contacts who never replied · ownerless 'minor' items."}
+  mistakes:"Declaring Ready to keep the schedule · listing contacts who never replied · ownerless 'minor' items."},
+{id:"pb-communication",name:"Customer Communication Playbook",objective:"Communicate status, delays and next steps so the customer always knows where things stand.",when:"Any customer update, delay, follow-up or difficult message.",
+ sopSource:"Personal SOP",templates:["Progress Update Email","Delay Notification","Follow-up Email"],
+ tips:"A no-news update on schedule beats silence. Never promise a root cause or date you cannot confirm.",
+ steps:["Confirm the facts: what is known, unknown, and being done","State customer impact plainly","Name the owner and next action","Commit to a next update time you can keep","Send, then log what was promised"],
+ mistakes:"Waiting for good news before updating; inventing progress to fill silence."},
+{id:"pb-escalation",name:"Escalation Playbook",objective:"Coordinate an escalation with one owner, one cadence and one shared fact list.",when:"High impact, stalled investigation, or specialised depth is needed.",
+ sopSource:"Personal SOP",templates:["Escalation Summary","Internal Handover Note"],
+ tips:"Escalation without impact, timeline and a specific ask slows everyone down.",
+ steps:["Prepare impact, timeline and steps already tried","State the specific ask of Support Engineers","Name one owner and update cadence","Keep customer and internal facts consistent","Close the loop with lessons learned"],
+ mistakes:"Escalating without a summary; inconsistent updates to customer vs internal team."}
 ];
 const ROUTINE=["Review today's meetings","Prepare customer discussions","Review important follow-ups","Check personal notes","End-of-day reflection — capture one card"];
 
@@ -848,6 +858,8 @@ function matchPlaybook(text){const t=(text||"").toLowerCase();
   ||(/go.?live/.test(t)?allPlaybooks().find(p=>/go-live/i.test(p.name)):null)
   ||(/onboard|kickoff/.test(t)?allPlaybooks().find(p=>/onboarding/i.test(p.name)):null)
   ||(/qbr|business review/.test(t)?allPlaybooks().find(p=>/review|qbr/i.test(p.name)):null)
+  ||(/follow|delay|investigat|unhappy|update|email/.test(t)?allPlaybooks().find(p=>/communication/i.test(p.name)):null)
+  ||(/escalat/.test(t)?allPlaybooks().find(p=>/escalation/i.test(p.name)):null)
   ||(/escalat/.test(t)?allPlaybooks().find(p=>/escalation/i.test(p.name)):null);}
 function showPlaybookAssistant(p){go("home");const panel=$("guidedPanel");panel.style.display="block";
  const checks=state.playbooks[p.id]||{};
