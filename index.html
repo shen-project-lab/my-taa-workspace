@@ -168,6 +168,48 @@ nav button.active .ic{color:#2563eb}
 .opt.selected{border-color:#2563eb;background:#dbeafe;font-weight:650}
 .refine{border-top:1px solid #e3ebfb;margin-top:18px;padding-top:16px}
 .refine h4{margin:14px 0 8px;font-size:13.5px;color:#334155}
+
+/* ===== Cute & warm theme (2026-12-28) ===== */
+body{background:linear-gradient(160deg,#fff7ed 0%,#fdf2f8 34%,#eef2ff 68%,#ecfeff 100%) fixed;color:#3f3d56}
+aside{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(10px);border-right:1px solid #fde7f3}
+.logo{font-weight:800;color:#7c3aed}
+#nav button{border-radius:16px;transition:transform .15s,background .15s}
+#nav button:hover{transform:translateX(3px);background:#fdf2f8}
+#nav button.active{background:linear-gradient(90deg,#f9a8d4,#c4b5fd);color:#4c1d95;font-weight:700;box-shadow:0 6px 16px rgba(192,132,252,.35)}
+.card,.panel{border-radius:26px!important;border:1px solid #fde7f3!important;box-shadow:0 10px 28px rgba(190,120,180,.13)!important;background:rgba(255,255,255,.94)}
+.card:hover,.panel:hover{box-shadow:0 14px 34px rgba(190,120,180,.2)!important}
+.btn{border-radius:999px!important;background:linear-gradient(90deg,#f472b6,#a78bfa)!important;color:#fff!important;border:none!important;font-weight:700;box-shadow:0 6px 16px rgba(244,114,182,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.soft{background:#fdf2f8!important;color:#9d3a78!important;box-shadow:none}
+.btn.ghost{background:#fff!important;color:#7c3aed!important;border:2px solid #e9d5ff!important;box-shadow:none}
+.btn.danger{background:#fff1f2!important;color:#be123c!important;box-shadow:none}
+.chip{border-radius:999px;background:#fdf2f8;border:1px solid #fbcfe8}
+.chip:hover{background:#fce7f3}
+.badge{border-radius:999px;background:#ede9fe;color:#6d28d9}
+input,select,textarea{border-radius:16px!important;border:2px solid #f3e8ff!important;background:#fffdfd}
+input:focus,select:focus,textarea:focus{border-color:#f9a8d4!important;outline:none;box-shadow:0 0 0 4px #fce7f3}
+h1,h2{color:#43335e;letter-spacing:-.01em}
+.greet h1{font-size:clamp(30px,4.5vw,44px)}
+.spark{color:#f59e0b}
+.qa{border-radius:26px!important;transition:transform .18s}
+.qa:hover{transform:translateY(-4px) rotate(-.5deg)}
+.lang-pill{flex:0 0 auto;background:linear-gradient(90deg,#f472b6,#a78bfa);color:#fff;border:none;border-radius:999px;
+ padding:11px 20px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(244,114,182,.45);
+ animation:pulseGlow 2.2s ease-in-out infinite}
+.lang-pill:hover{transform:scale(1.06)}
+@keyframes pulseGlow{0%,100%{box-shadow:0 8px 20px rgba(244,114,182,.4)}50%{box-shadow:0 8px 28px rgba(167,139,250,.75)}}
+.topsearch input{border-radius:999px!important}
+.avatar{background:linear-gradient(135deg,#f9a8d4,#a78bfa)!important;color:#fff;font-weight:800}
+.mascot-wrap{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#fff7ed,#fdf2f8 55%,#eef2ff);
+ border:1px solid #fde7f3;border-radius:28px;padding:18px 22px;margin:16px 0 20px;box-shadow:0 12px 30px rgba(190,120,180,.16)}
+.mascot{flex:0 0 auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.speech{background:#fff;border-radius:20px;padding:14px 18px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.06);flex:1}
+.speech::before{content:"";position:absolute;left:-9px;top:50%;transform:translateY(-50%) rotate(45deg);width:18px;height:18px;background:#fff}
+.speech b{color:#9d3a78}
+.speech p{margin:4px 0 0;color:#5b5470;line-height:1.6}
+.daily-chip{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;margin-bottom:6px}
+@media(max-width:640px){.mascot-wrap{flex-direction:row;padding:14px}.lang-pill{padding:10px 16px;font-size:14px}.topsearch{flex:1}}
 </style>
 </head>
 <body>
@@ -188,11 +230,28 @@ nav button.active .ic{color:#2563eb}
 </aside>
 
 <main>
-<div class="topbar"><div class="topsearch"><input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search anything"></div><button id="langToggle" class="btn soft small" onclick="toggleLang()" title="Switch language / 言語切替">日本語</button><div class="spacer"></div><span class="sun" aria-hidden="true">☼</span><div class="avatar" title="Your workspace">T</div></div>
+<div class="topbar"><div class="topsearch"><input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search anything"></div><div class="spacer"></div><button id="langToggle" class="lang-pill" onclick="toggleLang()" title="Switch language / 言語切替">🌐 日本語</button><span class="sun" aria-hidden="true">☼</span><div class="avatar" title="Your workspace">T</div></div>
 <!-- HOME -->
 <section class="view active" id="view-home">
   <div class="greet"><h1><span id="greeting">Good evening!</span> <span class="spark">✦</span></h1>
   <p>Your TAA Workspace is ready.</p></div>
+
+  <div class="mascot-wrap">
+    <svg class="mascot" width="96" height="96" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M28 38 L36 14 L54 30 Z" fill="#fde68a"/><path d="M92 38 L84 14 L66 30 Z" fill="#fde68a"/>
+      <path d="M32 34 L37 20 L48 30 Z" fill="#f9a8d4"/><path d="M88 34 L83 20 L72 30 Z" fill="#f9a8d4"/>
+      <ellipse cx="60" cy="66" rx="42" ry="38" fill="#fef3c7"/>
+      <ellipse cx="60" cy="84" rx="24" ry="16" fill="#fffbeb"/>
+      <path d="M38 62 q6 5 12 0" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M70 62 q6 5 12 0" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="74" r="7" fill="#fbcfe8"/><circle cx="86" cy="74" r="7" fill="#fbcfe8"/>
+      <path d="M56 72 q4 3 8 0" stroke="#92400e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M60 88 l-6 8 h12 Z" fill="#f472b6"/><path d="M54 96 h12 l-3 14 h-6 Z" fill="#a78bfa"/>
+    </svg>
+    <div class="speech"><span class="daily-chip" id="dailyChip">✨ Today's little spark</span>
+      <div><b id="dailyTitle">One small thing today</b></div>
+      <p id="dailyMsg">Capture one tiny lesson. Future you says thanks. 🐾</p></div>
+  </div>
 
   <div class="sec-title"><span class="bolt">⚡</span> What would you like to do?</div><p class="sub" style="margin:-6px 0 14px">Choose a task to get started — the right Skill is matched for you behind the scenes.</p>
   <div class="qa-grid" id="quickActions"></div>
@@ -1054,10 +1113,23 @@ function applyLang(){const dict=uiLang==="ja"?I18N_JA:I18N_EN;
  nodes.forEach(n=>{const t=n.nodeValue.trim();if(t&&dict[t])n.nodeValue=n.nodeValue.replace(t,dict[t]);});
  document.querySelectorAll("[placeholder]").forEach(el=>{const t=el.placeholder.trim();if(dict[t])el.placeholder=dict[t];});
  document.documentElement.lang=uiLang==="ja"?"ja":"en";
- const b=document.getElementById("langToggle");if(b)b.textContent=uiLang==="ja"?"English":"日本語";}
+ const b=document.getElementById("langToggle");if(b)b.textContent=uiLang==="ja"?"🌐 English":"🌐 日本語";}
 function toggleLang(){uiLang=uiLang==="ja"?"en":"ja";localStorage.setItem("taa-lang",uiLang);applyLang();
  toast(uiLang==="ja"?"日本語に切り替えました":"Switched to English");}
 document.addEventListener("click",()=>{if(uiLang==="ja")setTimeout(applyLang,60);});
+
+/* Daily spark: a reason to open it every day */
+const DAILY=[
+ ["One small thing today","Capture one tiny lesson. Future you says thanks. 🐾"],
+ ["Tiny win day","Finish one checklist step. Small done beats big planned. 🌸"],
+ ["Curiosity day","Ask one good question in your next meeting. ✨"],
+ ["Kindness day","Send one clear, warm update before anyone has to ask. 💌"],
+ ["Growth day","Move one self-assessment slider honestly. Look how far you've come. 🌱"],
+ ["Playbook day","Turn one repeated task into a Playbook step. Future Mondays get easier. 📒"],
+ ["Rest is work too","Close the tabs, breathe, then pick the one next step. 🍵"]];
+(function(){const d=new Date();const i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%DAILY.length;
+ const t=document.getElementById("dailyTitle"),m=document.getElementById("dailyMsg");
+ if(t)t.textContent=DAILY[i][0];if(m)m.textContent=DAILY[i][1];})();
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();renderGrowth();}
 renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
