@@ -199,7 +199,7 @@ nav button.active .ic{color:#2563eb}
 
   
   <div class="ask-row"><span style="color:#2563eb">✦</span><input type="text" id="askInput" placeholder="Or just ask AI — e.g. I have a customer kickoff next week..."><button onclick="askAI()">Start</button></div>
-  <div class="template-row" id="templateRow"><span>Workflows:</span><button onclick="applyTemplate(0)">Standard Onboarding</button><button onclick="applyTemplate(1)">Fast-track Go-Live</button><button onclick="applyTemplate(2)">Japanese Customer Email</button><button onclick="applyTemplate(3)">Technical Deep Dive</button></div>
+  <div class="template-row" id="templateRow"><span>Workflows:</span><button onclick="applyTemplate(0)">Standard Onboarding</button><button onclick="applyTemplate(1)">Fast-track Go-Live</button><button onclick="applyTemplate(2)">Japanese Customer Email</button><button onclick="applyTemplate(3)">Technical Deep Dive</button><button onclick="openCapture()">✦ Capture experience</button></div>
   <div class="guided" id="guidedPanel" style="display:none"></div>
 
   <div class="home-grid">
@@ -227,7 +227,9 @@ nav button.active .ic{color:#2563eb}
         <button onclick="aiPreset('Prepare a customer onboarding plan')">Prepare a customer<br>onboarding plan</button>
         <button onclick="aiPreset('Draft a professional customer email')">Draft a professional<br>customer email</button>
         <button onclick="aiPreset('Check Go-Live readiness')">Check Go-Live<br>readiness</button>
-        <button onclick="go('skills')">More ideas⌄</button>
+        <button onclick="searchKnowledgeAssistant()">Search my<br>knowledge</button>
+        <button onclick="runPlaybookAssistant()">Run a<br>Playbook</button>
+        <button onclick="openCapture()">Capture<br>experience</button>
       </div>
       <div class="ai-row"><span style="color:#2563eb">✦</span><input type="text" id="aiInput" placeholder="Ask anything about your work..."><button onclick="aiAsk()" aria-label="Ask">➜</button></div>
       <div id="aiWrap" style="display:none;margin-top:14px"><pre class="out" id="aiOut"></pre>
@@ -263,6 +265,7 @@ nav button.active .ic{color:#2563eb}
     <input type="search" id="kSearch" placeholder="Search title, content, tags…" oninput="renderCards()">
     <select id="kCategory" onchange="renderCards()"><option value="">All categories</option></select>
     <select id="kSource" onchange="renderCards()"><option value="">All source types</option></select>
+    <select id="kTag" onchange="renderCards()"><option value="">All tags</option></select>
     <button class="btn ghost" onclick="exportJSON()">Export JSON</button>
     <button class="btn ghost" onclick="exportMD()">Export Markdown</button>
     <label class="btn ghost" style="margin:0;cursor:pointer">Import JSON<input type="file" accept=".json,application/json" hidden onchange="importJSON(this)"></label>
@@ -272,7 +275,7 @@ nav button.active .ic{color:#2563eb}
 
 <!-- PLAYBOOKS -->
 <section class="view" id="view-playbooks">
-  <h2>Playbooks</h2><p class="sub">How should I do it? Step-by-step methods you can run again. Tick steps off as you go — progress is saved in your browser.</p>
+  <div class="row"><div><h2>Playbooks</h2><p class="sub" style="margin-bottom:0">How should I do it? Create your own from a template, run the checklist, reuse it next time.</p></div><div class="spacer"></div><button class="btn" onclick="openPlaybookForm()">+ Create Playbook</button></div><div style="height:16px"></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))" id="playbookGrid"></div>
 </section>
 
@@ -315,6 +318,7 @@ nav button.active .ic{color:#2563eb}
       <div class="row"><button class="btn soft" onclick="exportJSON()">Export JSON</button><button class="btn ghost" onclick="exportMD()">Export Markdown</button><button class="btn danger" onclick="clearAll()">Clear my data</button></div></div>
     <div class="card"><h3>Privacy rules</h3><p>Use fictional or de-identified scenarios. Do not enter real customer names or contacts, internal case IDs, architecture diagrams, unpublished RCA, confidential configuration or logs, or unpublished internal documents. Local storage does not make storing confidential data acceptable — follow your company's data and AI-tool policy.</p></div>
     <div class="card"><h3>Roadmap</h3><p><b>V1 · TAA Workspace</b> — Skills Library, Knowledge Base, Playbooks (you are here).<br><b>V2 · Support Engineer Workspace</b><br><b>V3 · Technical Consultant Workspace</b><br><br>Coming later: AI assistance that reads your Skill + knowledge, QBR preparation, health reviews and proactive value-added planning.</p></div>
+    <div class="card"><h3>Not in V1</h3><p>Automated reports, customer management and task management are intentionally not built — your team tools already own those. V1 focuses on Knowledge Base, Playbooks, AI Assistant and Knowledge Capture.</p></div>
     <div class="card"><h3>About</h3><p>My TAA Workspace helps Technical Account Advisors think, prepare, communicate and deliver customer value — and turn experience into a reusable personal method. It does not replace your team's account, case or to-do tools.</p></div>
   </div>
 </section>
@@ -338,6 +342,25 @@ nav button.active .ic{color:#2563eb}
   <label>Tags <span>— comma separated</span></label><input type="text" id="fTags" placeholder="stakeholder, onboarding">
   <label>Verification status</label><select id="fVerified"><option>Unverified</option><option>Verified by experience</option><option>Verified against official source</option></select>
   <div class="row" style="margin-top:18px"><button class="btn" onclick="saveCard()">Save card</button><button class="btn ghost" onclick="closeCardForm()">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="pbModal"><div class="sheet">
+  <div class="row"><h3 id="pbFormTitle">Create Playbook</h3><div class="spacer"></div><button class="btn ghost small" onclick="closePlaybookForm()">Close</button></div>
+  <label>Start from template</label>
+  <select id="pbTemplate" onchange="applyPbTemplate()">
+    <option value="blank">Blank playbook</option>
+    <option value="onboarding">Customer Onboarding template</option>
+    <option value="golive">Go-Live Readiness template</option>
+    <option value="qbr">Business Review / QBR template</option>
+    <option value="escalation">Escalation template</option>
+  </select>
+  <label>Name</label><input type="text" id="pbName" placeholder="e.g. Monthly Customer Review">
+  <label>Objective</label><input type="text" id="pbObjective" placeholder="What outcome does this playbook produce?">
+  <label>When to use</label><input type="text" id="pbWhen" placeholder="e.g. Last week of every month">
+  <label>Steps <span>— one step per line, these become the checklist</span></label>
+  <textarea id="pbSteps" style="min-height:150px" placeholder="Review customer outcomes&#10;Prepare insights&#10;Agree next actions"></textarea>
+  <label>Common mistakes</label><input type="text" id="pbMistakes" placeholder="What usually goes wrong?">
+  <div class="row" style="margin-top:18px"><button class="btn" onclick="savePlaybook()">Save Playbook</button><button class="btn ghost" onclick="closePlaybookForm()">Cancel</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -445,8 +468,10 @@ function generateSkill(){const s=currentSkill;const vals=s.fields.map(f=>[f[1],$
 function fillSelect(id,items,keep){const el=$(id);const cur=el.value;el.innerHTML=(keep?el.querySelector("option").outerHTML:"")+items.map(i=>`<option>${i}</option>`).join("");el.value=cur;}
 fillSelect("kCategory",CATEGORIES,true);fillSelect("kSource",SOURCES,true);
 fillSelect("fCategory",CATEGORIES,false);fillSelect("fSource",SOURCES,false);
-function renderCards(){const q=$("kSearch").value.toLowerCase(),cat=$("kCategory").value,src=$("kSource").value;
- const list=state.cards.filter(c=>(!cat||c.category===cat)&&(!src||c.source===src)&&
+function renderCards(){const q=$("kSearch").value.toLowerCase(),cat=$("kCategory").value,src=$("kSource").value,tagEl=$("kTag"),tag=tagEl?tagEl.value:"";
+ if(tagEl){const tags=[...new Set(state.cards.flatMap(c=>(c.tags||"").split(",").map(s=>s.trim()).filter(Boolean)))].sort();
+  const cur=tagEl.value;tagEl.innerHTML='<option value="">All tags</option>'+tags.map(t=>`<option>${esc(t)}</option>`).join("");tagEl.value=cur;}
+ const list=state.cards.filter(c=>(!cat||c.category===cat)&&(!src||c.source===src)&&(!tag||(c.tags||"").split(",").map(s=>s.trim()).includes(tag))&&
   (!q||(c.title+" "+c.content+" "+c.tags+" "+c.situation).toLowerCase().includes(q)));
  $("cardGrid").innerHTML=list.map(cardHTML).join("")||`<div class="card"><h3>No cards match</h3><p>Try another search, or capture the first card for this topic.</p></div>`;}
 let editingId=null;
@@ -517,7 +542,7 @@ function saveAdviceAsCard(){if(!$("aOut").textContent)draftAdvice();
 /* Export / import / clear */
 function download(name,text,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);}
-function exportJSON(){download("my-taa-workspace.json",JSON.stringify({product:"My TAA Workspace",exported:new Date().toISOString(),cards:state.cards},null,2),"application/json");toast("Backup exported");}
+function exportJSON(){download("my-taa-workspace.json",JSON.stringify({product:"My TAA Workspace",exported:new Date().toISOString(),cards:state.cards,customPlaybooks:state.customPlaybooks||[],templates:state.templates||[],prefs:state.prefs||{}},null,2),"application/json");toast("Backup exported");}
 function exportMD(){const md="# My TAA Workspace — Knowledge Base\n\n"+state.cards.map(c=>
  `## ${c.title}\n- Category: ${c.category}\n- Source Type: ${c.source}\n- Situation: ${c.situation||"-"}\n- Tags: ${c.tags||"-"}\n- Verification: ${c.verified}\n\n${c.content}\n`).join("\n---\n\n");
  download("my-taa-knowledge-base.md",md,"text/markdown");toast("Markdown exported");}
@@ -528,7 +553,10 @@ function importJSON(input){const file=input.files[0];if(!file)return;const r=new
   cards.forEach(c=>{if(c&&c.title&&c.content&&!ids.has(c.id)){state.cards.push({id:c.id||"kc"+Date.now()+added,category:CATEGORIES.includes(c.category)?c.category:"Technical",
    source:SOURCES.includes(c.source)?c.source:"Personal Experience",situation:c.situation||"",tags:c.tags||"",
    verified:c.verified||"Unverified",title:String(c.title),content:String(c.content)});added++;}});
-  save();renderCards();toast(added+" card(s) imported");}catch(e){toast("Import failed — not a valid workspace JSON");}};
+  if(Array.isArray(data.customPlaybooks))state.customPlaybooks=data.customPlaybooks;
+  if(Array.isArray(data.templates))state.templates=data.templates;
+  if(data.prefs)state.prefs=data.prefs;
+  save();renderCards();renderPlaybooks();renderTemplates();toast(added+" card(s) imported");}catch(e){toast("Import failed — not a valid workspace JSON");}};
  r.readAsText(file);input.value="";}
 function clearAll(){if(!confirm("Clear all your cards, routine and playbook progress from this browser? Export a backup first if you need one."))return;
  localStorage.removeItem(KEY);state=load();save();renderAll();toast("Workspace reset to seed cards");}
@@ -538,7 +566,7 @@ function copyOut(id){const el=$(id);if(!el||!el.textContent)return toast("Genera
 
 function updateProgress(){const routineDone=Object.values(state.routine.checks||{}).filter(Boolean).length;
  const routinePct=ROUTINE.length?routineDone/ROUTINE.length:0;
- let steps=0,done=0;PLAYBOOKS.forEach(p=>{steps+=p.steps.length;done+=Object.values(state.playbooks[p.id]||{}).filter(Boolean).length;});
+ let steps=0,done=0;allPlaybooks().forEach(p=>{steps+=p.steps.length;done+=Object.values(state.playbooks[p.id]||{}).filter(Boolean).length;});
  const playPct=steps?done/steps:0;const cardPct=Math.min(state.cards.length/10,1);
  const pct=Math.round((routinePct*.4+playPct*.4+cardPct*.2)*100);
  const ring=$("progressRing");if(ring)ring.style.strokeDashoffset=String(326.7*(1-pct/100));
@@ -620,9 +648,13 @@ function detectTask(text){const t=text.toLowerCase();
  if(/analy|scenario|risk|architecture|migration|issue|problem|advice/.test(t))return"analyze";
  return"onboard";}
 function askAI(){const v=$("askInput").value.trim();if(!v)return toast("Tell me what you need to do");
+ if(/playbook|checklist|run the|steps for/i.test(v)){const p=matchPlaybook(v);if(p)return showPlaybookAssistant(p);}
+ if(/search|find|what do i know|my knowledge/i.test(v))return searchKnowledgeAssistant();
  startGuided(detectTask(v),{},v);}
 function aiPreset(text){startGuided(detectTask(text),{},text);}
 function aiAsk(){const v=$("aiInput").value.trim();if(!v)return toast("Describe your scenario first");
+ if(/playbook|checklist|run the|steps for/i.test(v)){const p=matchPlaybook(v);if(p)return showPlaybookAssistant(p);}
+ if(/search|find|what do i know|my knowledge/i.test(v))return searchKnowledgeAssistant();
  startGuided(detectTask(v),{},v);}
 function guidedHead(){const f=FLOWS[guided.task];
  return `<div class="row"><h3 style="font-size:20px">${f.title}</h3><div class="spacer"></div><button class="btn ghost small" onclick="closeGuided()">Close</button></div>
@@ -710,6 +742,86 @@ function saveGuidedCard(){const f=FLOWS[guided.task];
  save();renderCards();renderRecent();toast("Saved as AI Suggestion — verify before relying on it");}
 function saveGuidedTemplate(){ensurePrefs();const name=FLOWS[guided.task].title+" (mine)";
  state.templates.push({name,task:guided.task,answers:{...guided.answers}});save();renderTemplates();toast("Template saved — find it under Workflows");}
+
+/* ===== V1 must-haves: Playbook CRUD, Assistant search/playbook, Capture ===== */
+function allPlaybooks(){state.customPlaybooks=state.customPlaybooks||[];return PLAYBOOKS.concat(state.customPlaybooks);}
+function renderPlaybooks(){const list=allPlaybooks();
+ $("playbookGrid").innerHTML=list.map(p=>{const checks=state.playbooks[p.id]||{};const done=p.steps.filter((s,i)=>checks[i]).length;
+ return`<div class="card"><div class="row"><h3 style="margin:0">${esc(p.name)}</h3><span class="badge ${p.custom?"green":"grey"}">${p.custom?"My Playbook":"Template"}</span><span class="badge">${done}/${p.steps.length} done</span></div>
+ <p><b>Objective:</b> ${esc(p.objective)}<br><b>When:</b> ${esc(p.when)}</p>
+ ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked)"><span>${i+1}. ${esc(s)}</span></label>`).join("")}
+ ${p.mistakes?`<div class="notice"><b>Common mistakes:</b> ${esc(p.mistakes)}</div>`:""}
+ <div class="row"><button class="btn ghost small" onclick="resetPlaybook('${p.id}')">Reset for next run</button>
+ ${p.custom?`<button class="btn soft small" onclick="openPlaybookForm('${p.id}')">Edit</button><button class="btn danger small" onclick="deletePlaybook('${p.id}')">Delete</button>`:`<button class="btn soft small" onclick="copyPlaybook('${p.id}')">Copy &amp; customise</button>`}</div></div>`;}).join("");}
+const PB_TEMPLATES={
+ blank:{name:"",objective:"",when:"",steps:[],mistakes:""},
+ onboarding:{name:"Customer Onboarding Playbook",objective:"Start with confirmed stakeholders, aligned expectations and a concrete action plan.",when:"New customer assigned; before Kickoff.",steps:PLAYBOOKS[0].steps,mistakes:PLAYBOOKS[0].mistakes},
+ golive:{name:"Go-Live Readiness Playbook",objective:"Move to ongoing service only on evidence, with gaps and owners explicit.",when:"Onboarding nearing completion; before planned Go-Live.",steps:PLAYBOOKS[1].steps,mistakes:PLAYBOOKS[1].mistakes},
+ qbr:{name:"Business Review / QBR Playbook",objective:"Review outcomes, adoption and next value opportunities with the customer.",when:"Quarterly, or at a major milestone.",steps:["Review outcomes against success criteria","Prepare adoption and value insights","Identify risks and blockers","Agree roadmap and next opportunities","Confirm owners and dates","Capture lessons as Knowledge Cards"],mistakes:"Reporting activity instead of outcomes · no agreed next actions."},
+ escalation:{name:"Customer Escalation Playbook",objective:"Stabilise the situation, communicate clearly and restore trust.",when:"Customer impact, dissatisfaction or urgent risk.",steps:["Confirm impact and facts","Assign owner and update cadence","Communicate what we know and do not know yet","Agree mitigation and next update time","Follow up until resolved","Capture root-cause lessons (de-identified)"],mistakes:"Promising unconfirmed timelines · silent gaps between updates."}
+};
+let editingPb=null;
+function openPlaybookForm(id){editingPb=id||null;state.customPlaybooks=state.customPlaybooks||[];
+ const p=state.customPlaybooks.find(x=>x.id===id);
+ $("pbFormTitle").textContent=p?"Edit Playbook":"Create Playbook";
+ $("pbTemplate").value="blank";$("pbName").value=p?p.name:"";$("pbObjective").value=p?p.objective:"";
+ $("pbWhen").value=p?p.when:"";$("pbSteps").value=p?p.steps.join("\n"):"";$("pbMistakes").value=p?p.mistakes:"";
+ $("pbModal").classList.add("open");}
+function closePlaybookForm(){$("pbModal").classList.remove("open");}
+function applyPbTemplate(){const t=PB_TEMPLATES[$("pbTemplate").value];if(!t)return;
+ $("pbName").value=t.name;$("pbObjective").value=t.objective;$("pbWhen").value=t.when;
+ $("pbSteps").value=t.steps.join("\n");$("pbMistakes").value=t.mistakes;}
+function copyPlaybook(id){const src=PLAYBOOKS.find(p=>p.id===id);if(!src)return;openPlaybookForm();
+ $("pbName").value=src.name+" (mine)";$("pbObjective").value=src.objective;$("pbWhen").value=src.when;
+ $("pbSteps").value=src.steps.join("\n");$("pbMistakes").value=src.mistakes;}
+function savePlaybook(){const name=$("pbName").value.trim();
+ const steps=$("pbSteps").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(!name||!steps.length)return toast("Name and at least one step are required");
+ state.customPlaybooks=state.customPlaybooks||[];
+ const data={name,objective:$("pbObjective").value.trim(),when:$("pbWhen").value.trim(),steps,mistakes:$("pbMistakes").value.trim(),custom:true};
+ if(editingPb)Object.assign(state.customPlaybooks.find(p=>p.id===editingPb),data);
+ else state.customPlaybooks.push({id:"pb"+Date.now(),...data});
+ save();renderPlaybooks();updateProgress();closePlaybookForm();toast("Playbook saved");}
+function deletePlaybook(id){if(!confirm("Delete this Playbook?"))return;
+ state.customPlaybooks=(state.customPlaybooks||[]).filter(p=>p.id!==id);delete state.playbooks[id];
+ save();renderPlaybooks();updateProgress();toast("Playbook deleted");}
+function matchPlaybook(text){const t=(text||"").toLowerCase();
+ return allPlaybooks().find(p=>t.includes(p.name.toLowerCase().replace(" playbook","")))
+  ||(/go.?live/.test(t)?allPlaybooks().find(p=>/go-live/i.test(p.name)):null)
+  ||(/onboard|kickoff/.test(t)?allPlaybooks().find(p=>/onboarding/i.test(p.name)):null)
+  ||(/qbr|business review/.test(t)?allPlaybooks().find(p=>/review|qbr/i.test(p.name)):null)
+  ||(/escalat/.test(t)?allPlaybooks().find(p=>/escalation/i.test(p.name)):null);}
+function showPlaybookAssistant(p){go("home");const panel=$("guidedPanel");panel.style.display="block";
+ const checks=state.playbooks[p.id]||{};
+ panel.innerHTML=`<div class="row"><h3 style="font-size:20px">${esc(p.name)}</h3><span class="badge green">Playbook called by Assistant</span><div class="spacer"></div><button class="btn ghost small" onclick="closeGuided()">Close</button></div>
+ <p style="color:var(--muted)"><b>Objective:</b> ${esc(p.objective)}<br><b>When:</b> ${esc(p.when)}</p>
+ ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked);setTimeout(()=>showPlaybookAssistant(allPlaybooks().find(x=>x.id==='${p.id}')),50)"><span>${i+1}. ${esc(s)}</span></label>`).join("")}
+ <div class="row" style="margin-top:14px"><button class="btn soft" onclick="go('playbooks')">Open in Playbooks</button><button class="btn ghost" onclick="openCapture()">Capture what you learn</button></div>`;
+ panel.scrollIntoView({behavior:"smooth"});}
+function runPlaybookAssistant(){const q=($("aiInput").value||$("askInput").value||"").trim();
+ const p=matchPlaybook(q)||allPlaybooks()[0];showPlaybookAssistant(p);}
+function searchKnowledgeAssistant(){const q=($("aiInput").value||$("askInput").value||"").trim();
+ const rel=q?relevantCards(q):state.cards.slice(-3).reverse();
+ go("home");const panel=$("guidedPanel");panel.style.display="block";
+ panel.innerHTML=`<div class="row"><h3 style="font-size:20px">From your Knowledge Base</h3><div class="spacer"></div><button class="btn ghost small" onclick="closeGuided()">Close</button></div>
+ <p style="color:var(--muted)">${q?"Search: “"+esc(q)+"”":"Your most recent cards — type a topic in the Assistant box to search."}</p>
+ <div class="kb-mini">${rel.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span> <span class="badge grey">${esc(c.source)}</span><h3 style="margin-top:10px;font-size:15px">${esc(c.title)}</h3><p style="font-size:13px">${esc(c.content)}</p><p style="font-size:12px">${esc(c.verified||"Unverified")}${c.tags?" · #"+esc(c.tags).replace(/,\s*/g," #"):""}</p></div>`).join("")||"<p>No matching knowledge yet. Capture the first card for this topic.</p>"}</div>
+ <div class="row" style="margin-top:14px"><button class="btn soft" onclick="go('knowledge')">Open Knowledge Base</button><button class="btn ghost" onclick="openCapture()">Capture new knowledge</button></div>`;
+ panel.scrollIntoView({behavior:"smooth"});}
+function openCapture(){openCardForm();setTimeout(()=>$("fRaw").focus(),60);}
+function structureRaw(){const raw=$("fRaw").value.trim();if(!raw)return toast("Paste your experience first");
+ const t=raw.toLowerCase();const first=raw.split(/[.\n。]/)[0].trim();
+ if(!$("fTitle").value)$("fTitle").value=first.length>70?first.slice(0,70)+"…":first;
+ const cat=/go.?live|readiness/.test(t)?"Go-Live":/email|meeting|communicat|stakeholder|contact/.test(t)?"Communication"
+  :/onboard|kickoff/.test(t)?"Onboarding":/architect|technical|migration|cloud|risk/.test(t)?"Technical"
+  :/value|adoption|qbr|review/.test(t)?"Value Creation":"Customer Management";
+ $("fCategory").value=cat;
+ if(!$("fSituation").value)$("fSituation").value=cat==="Go-Live"?"Go-Live readiness":cat==="Onboarding"?"Customer Onboarding":"Customer engagement";
+ const tags=[];["stakeholder","onboarding","go-live","email","risk","escalation","kickoff","readiness"].forEach(w=>{if(t.includes(w))tags.push(w);});
+ if(!$("fTags").value)$("fTags").value=tags.join(", ")||"experience";
+ $("fContent").value="Situation: "+raw+"\nKey learning: [what did this teach you?]\nRecommended practice: [what will you do next time?]";
+ $("fSource").value="Personal Experience";$("fVerified").value="Unverified";
+ toast("Draft structured — review, then save");}
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
 renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
