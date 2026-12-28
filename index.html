@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My TAA Workspace — Your personal workspace for smarter technical advisory</title>
+<meta name="description" content="A free, no-login personal workspace for Technical Account Advisors: Skills Library, Knowledge Base and Playbooks for onboarding, go-live readiness and customer communication. Your data stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My TAA Workspace">
+<meta property="og:description" content="Your personal workspace for smarter technical advisory. Skills, knowledge and playbooks for Technical Account Advisors — no login, your data stays in your browser.">
+<meta property="og:url" content="https://shen-project-lab.github.io/my-taa-workspace/">
+<meta property="og:image" content="https://shen-project-lab.github.io/my-taa-workspace/og-image.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a73e8'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<style>
+:root{--bg:#f8f9fa;--card:#fff;--ink:#202124;--muted:#5f6368;--line:#dadce0;--brand:#1a73e8;--brand-dark:#1765cc;--soft:#e8f0fe;--warn:#fef7e0;--radius:16px;--shadow:0 1px 2px rgba(60,64,67,.18),0 1px 3px 1px rgba(60,64,67,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}
+/* Google-style light navigation rail */
+aside{width:260px;flex:0 0 260px;background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px}
+.logo{display:flex;gap:12px;align-items:center;padding:2px 8px}
+.mark{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:500;font-size:22px;color:var(--brand);box-shadow:var(--shadow);position:relative}
+.mark::after{content:"";position:absolute;inset:-1px;border-radius:50%;border-top:3px solid #ea4335;border-right:3px solid #fbbc04;border-bottom:3px solid #34a853;border-left:3px solid #4285f4;opacity:.9}
+.logo b{display:block;font-size:17px;font-weight:500;color:#3c4043;letter-spacing:-.01em}
+.logo span{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{background:none;border:0;color:#3c4043;text-align:left;padding:10px 16px;border-radius:0 24px 24px 0;cursor:pointer;font-size:14.5px;margin-right:8px}
+nav button:hover{background:#f1f3f4}
+nav button.active{background:var(--soft);color:var(--brand-dark);font-weight:500}
+.side-note{margin-top:auto;font-size:12.5px;line-height:1.6;color:var(--muted);background:#f8f9fa;border:1px solid var(--line);border-radius:16px;padding:14px}
+.side-note b{color:#3c4043}
+main{flex:1;min-width:0;padding:28px clamp(16px,4vw,44px) 60px;max-width:1160px;margin:0 auto;width:100%}
+.view{display:none}.view.active{display:block}
+/* Clean white hero with Google-colour accents */
+.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px clamp(22px,4vw,44px);margin-bottom:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc04 50% 75%,#34a853 75% 100%)}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:-.02em;color:#202124}
+.hero p{margin:0;max-width:720px;line-height:1.65;color:var(--muted);font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;background:#f1f3f4;color:#3c4043;padding:6px 13px;border-radius:999px}
+.pill:nth-child(1){background:#e8f0fe;color:#1765cc}.pill:nth-child(2){background:#e6f4ea;color:#137333}
+.pill:nth-child(3){background:#fef7e0;color:#b06000}.pill:nth-child(4){background:#fce8e6;color:#a50e0e}
+h2{font-size:22px;font-weight:400;margin:4px 0 6px;color:#202124}
+h3{margin:0 0 8px;font-size:16.5px;font-weight:500;color:#202124}
+.sub{color:var(--muted);line-height:1.65;margin:0 0 18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:box-shadow .18s ease,border-color .18s ease}
+.card:hover{box-shadow:var(--shadow);border-color:#c4c7c5}
+.card p{color:var(--muted);line-height:1.6;font-size:14px;margin:6px 0 12px}
+.btn{background:var(--brand);color:#fff;border:1px solid transparent;border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:500;font-size:14px;box-shadow:0 1px 2px rgba(60,64,67,.25)}
+.btn:hover{background:var(--brand-dark);box-shadow:0 1px 3px rgba(60,64,67,.35)}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:#f6fafe}
+.btn.soft{background:var(--soft);color:var(--brand-dark);box-shadow:none}
+.btn.soft:hover{background:#d2e3fc}
+.btn.danger{background:#fff;color:#d93025;border-color:#f2b8b5;box-shadow:none}
+.btn.small{padding:6px 14px;font-size:13px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.spacer{flex:1}
+.badge{display:inline-block;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand-dark)}
+.badge.green{background:#e6f4ea;color:#137333}.badge.amber{background:#fef7e0;color:#b06000}.badge.grey{background:#f1f3f4;color:#5f6368}
+label{display:block;font-size:13px;font-weight:500;color:#3c4043;margin:14px 0 6px}
+label span{color:var(--muted);font-weight:400}
+input[type=text],input[type=search],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=search]{border-radius:999px;padding-left:18px;background:#f1f3f4;border-color:transparent}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 2px #d2e3fc;background:#fff}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+pre.out{white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid var(--line);color:#202124;border-radius:16px;padding:18px;line-height:1.65;font-size:13.5px;font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:560px;overflow:auto}
+.check{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e8eaed;font-size:14.5px;line-height:1.55}
+.check:last-child{border-bottom:0}
+.check input{margin-top:2px;width:18px;height:18px;accent-color:var(--brand)}
+.check.done span{color:#80868b;text-decoration:line-through}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar>*{flex:1 1 170px}.toolbar .btn{flex:0 0 auto}
+.notice{background:var(--warn);border:1px solid #feefc3;border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.65;margin:14px 0;color:#3c4043}
+.ok{background:#e6f4ea;border-color:#ceead6}
+footer{color:#80868b;font-size:12.5px;line-height:1.7;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+.modal{position:fixed;inset:0;background:rgba(32,33,36,.55);display:none;place-items:center;padding:16px;z-index:20}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:26px;box-shadow:0 24px 38px rgba(0,0,0,.2)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202124;color:#e8eaed;padding:12px 20px;border-radius:8px;font-size:14px;display:none;z-index:30;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+@media(max-width:820px){.layout{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static;padding:14px;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;flex-wrap:wrap}nav button{border-radius:999px;margin-right:0;padding:8px 14px;font-size:13.5px}.side-note{display:none}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo"><div class="mark">T</div><div><b>My TAA Workspace</b><span>Your personal workspace for smarter technical advisory.</span></div></div>
+  <nav id="nav">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="skills">Skills Library</button>
+    <button data-view="knowledge">Knowledge Base</button>
+    <button data-view="playbooks">Playbooks</button>
+    <button data-view="communication">Communication</button>
+    <button data-view="advisor">Technical Advisor</button>
+    <button data-view="settings">Settings &amp; Privacy</button>
+  </nav>
+  <div class="side-note"><b style="color:#fff">Personal · Local · No login</b><br>Everything you write here is saved only in this browser, on this device. Nothing is uploaded, and no one else can see your workspace.</div>
+</aside>
+
+<main>
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <h1>Think. Prepare. Communicate. Advise.</h1>
+    <p>A personal workspace for Technical Account Advisors — reusable Skills, your own Knowledge Base, and Playbooks that turn daily experience into a method you can use again.</p>
+    <div class="pills"><span class="pill">No login</span><span class="pill">Your data stays in your browser</span><span class="pill">EN · 日本語 · 中文</span><span class="pill">Free to use</span></div>
+  </div>
+  <h2>Quick actions</h2><p class="sub">Start from a real work scenario. Use de-identified details only — never real customer names, case IDs or confidential information.</p>
+  <div class="grid" id="quickActions"></div>
+  <div style="height:22px"></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Daily routine</h3><p id="routineDate"></p><div id="routineList"></div></div>
+    <div class="card"><h3>Your workspace</h3><p id="stats"></p><div class="row"><button class="btn soft" onclick="go('knowledge')">Open Knowledge Base</button><button class="btn ghost" onclick="exportJSON()">Export backup</button></div>
+      <div class="notice ok">New here? Start with a Skill, then capture one thing you learned today as a Knowledge Card. Small, regular capture beats occasional big write-ups.</div></div>
+  </div>
+  <div style="height:22px"></div>
+  <h2>Recent knowledge</h2><p class="sub">Your latest cards. Seed cards are labelled Best Practice / Unverified — replace them with your own verified experience over time.</p>
+  <div class="grid" id="recentCards"></div>
+</section>
+
+<!-- SKILLS -->
+<section class="view" id="view-skills">
+  <h2>Skills Library</h2><p class="sub">The workflow engine. Pick a Skill, describe a de-identified scenario, and get a structured worksheet you can copy into your AI assistant of choice — or work through directly. Facts, assumptions and missing information are always kept separate.</p>
+  <div class="grid" id="skillGrid"></div>
+  <div id="skillRunner" style="margin-top:20px"></div>
+</section>
+
+<!-- KNOWLEDGE -->
+<section class="view" id="view-knowledge">
+  <div class="row"><div><h2>Knowledge Base</h2><p class="sub" style="margin-bottom:0">What do I know? Every card carries its source type — AI suggestions are never labelled Official SOP.</p></div><div class="spacer"></div>
+  <button class="btn" onclick="openCardForm()">+ Capture knowledge</button></div>
+  <div style="height:16px"></div>
+  <div class="toolbar">
+    <input type="search" id="kSearch" placeholder="Search title, content, tags…" oninput="renderCards()">
+    <select id="kCategory" onchange="renderCards()"><option value="">All categories</option></select>
+    <select id="kSource" onchange="renderCards()"><option value="">All source types</option></select>
+    <button class="btn ghost" onclick="exportJSON()">Export JSON</button>
+    <button class="btn ghost" onclick="exportMD()">Export Markdown</button>
+    <label class="btn ghost" style="margin:0;cursor:pointer">Import JSON<input type="file" accept=".json,application/json" hidden onchange="importJSON(this)"></label>
+  </div>
+  <div class="grid" id="cardGrid"></div>
+</section>
+
+<!-- PLAYBOOKS -->
+<section class="view" id="view-playbooks">
+  <h2>Playbooks</h2><p class="sub">How should I do it? Step-by-step methods you can run again. Tick steps off as you go — progress is saved in your browser.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))" id="playbookGrid"></div>
+</section>
+
+<!-- COMMUNICATION -->
+<section class="view" id="view-communication">
+  <h2>Communication Copilot</h2><p class="sub">Draft enterprise-ready messages in English, Japanese or Chinese. This builds a clean structure from your facts — it never invents commitments, dates or root causes. Anything unconfirmed stays marked <b>[to confirm]</b>.</p>
+  <div class="card">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <div><label>Message type</label><select id="cType"><option>Customer email</option><option>Short chat message</option><option>Customer update</option><option>Follow-up email</option><option>Difficult conversation</option><option>Internal stakeholder update</option></select></div>
+      <div><label>Language</label><select id="cLang"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></div>
+      <div><label>Tone</label><select id="cTone"><option>Professional</option><option>Friendly</option><option>Formal</option><option>Concise</option><option>Executive-level</option></select></div>
+    </div>
+    <label>Objective <span>— what should the reader know / do after reading?</span></label><input type="text" id="cObjective" placeholder="e.g. Confirm the onboarding meeting and the two contacts we need">
+    <label>Confirmed facts <span>— only facts you can stand behind, one per line</span></label><textarea id="cFacts" placeholder="Meeting proposed for next Tuesday 10:00&#10;We need a technical contact and a business contact"></textarea>
+    <label>Next step &amp; owner <span>— leave blank if unconfirmed</span></label><input type="text" id="cNext" placeholder="e.g. I will send the agenda by Friday">
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="draftMessage()">Draft message</button><button class="btn ghost" onclick="copyOut('cOut')">Copy draft</button></div>
+    <div id="cWrap" style="display:none;margin-top:16px"><pre class="out" id="cOut"></pre><div class="notice">Check before sending: names, dates, and every promise. If a line says [to confirm], confirm it first — do not send the placeholder.</div></div>
+  </div>
+</section>
+
+<!-- ADVISOR -->
+<section class="view" id="view-advisor">
+  <h2>Technical Advisor</h2><p class="sub">Move from support thinking to advisory thinking. Separate what you know from what you assume before you recommend anything.</p>
+  <div class="card">
+    <label>Situation <span>— de-identified scenario</span></label><textarea id="aSituation" placeholder="A customer is planning a migration and is worried about downtime…"></textarea>
+    <label>Known facts <span>— one per line</span></label><textarea id="aFacts"></textarea>
+    <label>Assumptions <span>— things you believe but have not confirmed</span></label><textarea id="aAssumptions"></textarea>
+    <label>Missing information <span>— what you still need to ask</span></label><textarea id="aMissing"></textarea>
+    <label>Potential risks</label><textarea id="aRisks"></textarea>
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="draftAdvice()">Build advisory worksheet</button><button class="btn ghost" onclick="copyOut('aOut')">Copy</button><button class="btn soft" onclick="saveAdviceAsCard()">Save as Knowledge Card</button></div>
+    <div id="aWrap" style="display:none;margin-top:16px"><pre class="out" id="aOut"></pre></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="view-settings">
+  <h2>Settings &amp; Privacy</h2><p class="sub">This is a static web page. There is no account, no server database and no tracking in this workspace.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Your data</h3><p>Knowledge Cards, routine ticks and playbook progress are stored in this browser's local storage, on this device only. They are not shared with other visitors, and they do not sync across devices — export a backup to move or keep them.</p>
+      <div class="row"><button class="btn soft" onclick="exportJSON()">Export JSON</button><button class="btn ghost" onclick="exportMD()">Export Markdown</button><button class="btn danger" onclick="clearAll()">Clear my data</button></div></div>
+    <div class="card"><h3>Privacy rules</h3><p>Use fictional or de-identified scenarios. Do not enter real customer names or contacts, internal case IDs, architecture diagrams, unpublished RCA, confidential configuration or logs, or unpublished internal documents. Local storage does not make storing confidential data acceptable — follow your company's data and AI-tool policy.</p></div>
+    <div class="card"><h3>Roadmap</h3><p><b>V1 · TAA Workspace</b> — Skills Library, Knowledge Base, Playbooks (you are here).<br><b>V2 · Support Engineer Workspace</b><br><b>V3 · Technical Consultant Workspace</b><br><br>Coming later: AI assistance that reads your Skill + knowledge, QBR preparation, health reviews and proactive value-added planning.</p></div>
+    <div class="card"><h3>About</h3><p>My TAA Workspace helps Technical Account Advisors think, prepare, communicate and deliver customer value — and turn experience into a reusable personal method. It does not replace your team's account, case or to-do tools.</p></div>
+  </div>
+</section>
+
+<footer>My TAA Workspace · Your personal workspace for smarter technical advisory.<br>Free to use and share. Your entries never leave your browser. Please keep customer-confidential information out of this page.</footer>
+</main>
+</div>
+
+<div class="modal" id="cardModal"><div class="sheet">
+  <div class="row"><h3 id="cardFormTitle">Capture knowledge</h3><div class="spacer"></div><button class="btn ghost small" onclick="closeCardForm()">Close</button></div>
+  <label>Quick capture <span>— paste a raw note, then structure it</span></label>
+  <textarea id="fRaw" placeholder="Today in a customer meeting I learned that…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn soft small" onclick="structureRaw()">Structure into draft</button><span style="font-size:12.5px;color:var(--muted)">Draft only — you confirm before saving.</span></div>
+  <label>Title</label><input type="text" id="fTitle">
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div><label>Category</label><select id="fCategory"></select></div>
+    <div><label>Source type</label><select id="fSource"></select></div>
+  </div>
+  <label>Situation</label><input type="text" id="fSituation" placeholder="e.g. Customer Onboarding">
+  <label>Content <span>— key learning + recommended practice</span></label><textarea id="fContent"></textarea>
+  <label>Tags <span>— comma separated</span></label><input type="text" id="fTags" placeholder="stakeholder, onboarding">
+  <label>Verification status</label><select id="fVerified"><option>Unverified</option><option>Verified by experience</option><option>Verified against official source</option></select>
+  <div class="row" style="margin-top:18px"><button class="btn" onclick="saveCard()">Save card</button><button class="btn ghost" onclick="closeCardForm()">Cancel</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATEGORIES=["Onboarding","Go-Live","Communication","Technical","Customer Management","Value Creation"];
+const SOURCES=["Official SOP","Personal Experience","Best Practice","AI Suggestion","Verified Knowledge"];
+const KEY="myTaaWorkspace.v1";
+const seedCards=[
+ {id:"kc1",title:"Confirm technical + business contacts early",category:"Customer Management",source:"Best Practice",situation:"Customer Onboarding",content:"Confirm both the technical contact and the business contact, their responsibilities and preferred channel during Onboarding. Missing either one causes communication delay later, especially around Go-Live and escalations.",tags:"stakeholder, onboarding, communication",verified:"Unverified",created:"Seed"},
+ {id:"kc2",title:"Unknown is not completed",category:"Go-Live",source:"Best Practice",situation:"Go-Live readiness review",content:"In a readiness review, an area with no information is Outstanding, not Completed. Declaring readiness on missing evidence transfers the risk to the customer relationship.",tags:"readiness, risk",verified:"Unverified",created:"Seed"},
+ {id:"kc3",title:"Purpose first, then facts, then next step",category:"Communication",source:"Best Practice",situation:"Customer email / update",content:"Enterprise-ready structure: one-line purpose, confirmed facts, customer impact, what we are doing, owner + next step + timing (only if confirmed). Never promise unconfirmed dates, root causes or roadmap items.",tags:"email, structure",verified:"Unverified",created:"Seed"},
+ {id:"kc4",title:"Separate facts, assumptions, missing information",category:"Technical",source:"Best Practice",situation:"Technical advisory",content:"Before recommending, write three lists: Known Facts, Assumptions, Missing Information. Most weak advisory answers come from treating an assumption as a fact.",tags:"analysis, advisory",verified:"Unverified",created:"Seed"},
+ {id:"kc5",title:"Capture one card after every customer meeting",category:"Value Creation",source:"Best Practice",situation:"End of day / weekly routine",content:"After a customer meeting, capture one Knowledge Card while memory is fresh: situation, key learning, recommended practice. Small, regular capture beats occasional big write-ups.",tags:"habit, capture",verified:"Unverified",created:"Seed"}
+];
+const SKILLS=[
+ {id:"onboarding",name:"Customer Onboarding",tag:"Lifecycle",objective:"Prepare and run a professional Onboarding / Kickoff with clear expectations and next steps.",
+  fields:[["industry","Customer industry (generic, optional)"],["service","Service type"],["objectives","Business objectives"],["environment","Technical environment (generic)"],["stage","Meeting type / current stage"],["constraints","Known requirements / constraints"]],
+  outputs:["Customer Brief","Meeting Agenda","Discovery Questions","Service Introduction Script","Stakeholder Information Template","Onboarding Action Plan","Follow-up Email"],
+  guard:"Never invent official SOP, customer facts, timelines or commitments. Confirm technical + business contacts explicitly."},
+ {id:"golive",name:"Go-Live Readiness",tag:"Lifecycle",objective:"Assess readiness on evidence, with gaps, risks and owners explicit.",
+  fields:[["status","Onboarding completion status"],["contacts","Contacts confirmed? (technical + business)"],["channels","Communication channels agreed?"],["escalation","Escalation process understood?"],["expectations","Service expectations aligned?"],["outstanding","Outstanding items"],["risks","Known risks / dependencies"]],
+  outputs:["Readiness Assessment","Outstanding Items","Risk Assessment","Owner / Action Plan","Go-Live Confirmation Email","Go-Live Summary","First 30 Days Plan"],
+  guard:"Never declare Ready on insufficient information. Unknown counts as Outstanding. Final approval follows your actual company process."},
+ {id:"communication",name:"Customer Communication",tag:"Communication",objective:"Write clear, professional, confident messages to customers and stakeholders (EN / JP / ZH).",
+  fields:[["context","Communication context (de-identified)"],["audience","Audience and relationship"],["objective","Objective — what should the reader do/know?"],["language","Language (English / Japanese / Chinese)"],["tone","Tone (Professional / Friendly / Formal / Concise / Executive)"],["facts","Confirmed facts that must not change"]],
+  outputs:["Enterprise-ready Email","Short Chat Message","Meeting Script","Customer Update","Difficult Conversation Response","Internal Stakeholder Message"],
+  guard:"Never promise anything unconfirmed. Always make owner and next steps explicit; mark unknowns [to confirm]."}
+];
+const PLAYBOOKS=[
+ {id:"pb-onboarding",name:"Customer Onboarding Playbook",objective:"Start with confirmed stakeholders, aligned expectations and a concrete action plan.",when:"New customer assigned; before Kickoff.",
+  steps:["Review customer background; list known vs unknown","Identify business objectives and success criteria to confirm","Prepare Discovery Questions (business / technical / stakeholders / risks)","Prepare Meeting Agenda with owners and time boxes","Conduct Onboarding; confirm technical + business contacts and channels","Document outcomes the same day; capture one Knowledge Card","Send follow-up: decisions, owners, next steps","Review outstanding items weekly until Go-Live review"],
+  mistakes:"Treating assumptions as facts · introducing the service before understanding objectives · leaving without owners and dates."},
+ {id:"pb-golive",name:"Go-Live Readiness Playbook",objective:"Move to ongoing service only on evidence, with gaps and owners explicit.",when:"Onboarding nearing completion; before planned Go-Live.",
+  steps:["Review each readiness area: Confirmed / Partial / Unknown","Split Completed vs Outstanding (Unknown = Outstanding)","Identify blockers and customer impact","Assign an owner and dependency to every outstanding item","Agree gap-remediation order, blockers first","Confirm the official approval path against actual company process","Send Go-Live summary + confirmation; start First 30 Days Plan"],
+  mistakes:"Declaring Ready to keep the schedule · listing contacts who never replied · ownerless 'minor' items."}
+];
+const ROUTINE=["Review today's meetings","Prepare customer discussions","Review important follow-ups","Check personal notes","End-of-day reflection — capture one card"];
+
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.cards))return s;}catch(e){}
+ return{cards:seedCards,routine:{date:"",checks:{}},playbooks:{}};}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats();}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2400);}
+function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+
+/* Home */
+const QUICK=[["Prepare Onboarding","Customer brief, agenda and discovery questions.","skills","onboarding"],
+ ["Check Go-Live Readiness","Evidence-based readiness, risks and owners.","skills","golive"],
+ ["Draft Customer Email","EN / JP / ZH, enterprise-ready structure.","communication",""],
+ ["Analyze Technical Scenario","Facts, assumptions, risks, next steps.","advisor",""],
+ ["Capture Knowledge","Turn today's experience into a card.","knowledge","capture"]];
+$("quickActions").innerHTML=QUICK.map((q,i)=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p><button class="btn soft" onclick="quick(${i})">Start</button></div>`).join("");
+function quick(i){const q=QUICK[i];go(q[2]);if(q[3]==="capture")openCardForm();else if(q[3])runSkill(q[3]);}
+function renderRoutine(){const today=new Date().toISOString().slice(0,10);
+ if(state.routine.date!==today)state.routine={date:today,checks:{}};
+ $("routineDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" — no backlog, no debt. Tick what you do today.";
+ $("routineList").innerHTML=ROUTINE.map((r,i)=>`<label class="check ${state.routine.checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${state.routine.checks[i]?"checked":""} onchange="toggleRoutine(${i},this.checked)"><span>${r}</span></label>`).join("");}
+function toggleRoutine(i,v){state.routine.checks[i]=v;save();renderRoutine();}
+function renderStats(){$("stats").innerHTML=`<b>${state.cards.length}</b> Knowledge Cards · <b>${SKILLS.length}</b> Skills · <b>${PLAYBOOKS.length}</b> Playbooks<br>Stored locally in this browser only.`;renderRecent();}
+function cardHTML(c){const badge=c.source==="Official SOP"?"amber":(c.verified&&c.verified!=="Unverified"?"green":"grey");
+ return`<div class="card"><div class="row"><span class="badge">${esc(c.category)}</span><span class="badge ${badge}">${esc(c.source)}</span></div>
+ <h3 style="margin-top:10px">${esc(c.title)}</h3><p>${esc(c.content)}</p>
+ <p style="font-size:12.5px">${c.situation?"Situation: "+esc(c.situation)+" · ":""}${esc(c.verified||"Unverified")}${c.tags?" · #"+esc(c.tags).replace(/,\s*/g," #"):""}</p>
+ <div class="row"><button class="btn soft small" onclick="openCardForm('${c.id}')">Edit</button><button class="btn danger small" onclick="deleteCard('${c.id}')">Delete</button></div></div>`;}
+function renderRecent(){$("recentCards").innerHTML=state.cards.slice(-3).reverse().map(cardHTML).join("")||"<p>No cards yet.</p>";}
+
+/* Skills */
+$("skillGrid").innerHTML=SKILLS.map(s=>`<div class="card"><span class="badge">${s.tag}</span><h3 style="margin-top:10px">${s.name}</h3><p>${s.objective}</p>
+ <p style="font-size:12.5px"><b>Outputs:</b> ${s.outputs.join(" · ")}</p><button class="btn" onclick="runSkill('${s.id}')">Use this skill</button></div>`).join("")
+ +`<div class="card"><span class="badge grey">Coming later</span><h3 style="margin-top:10px">QBR · Health Review · Escalation</h3><p>More Skills arrive as the library grows — built on the same Knowledge Base.</p></div>`;
+let currentSkill=null;
+function runSkill(id){currentSkill=SKILLS.find(s=>s.id===id);const s=currentSkill;
+ $("skillRunner").innerHTML=`<div class="card"><div class="row"><h3>${s.name}</h3><span class="badge">${s.tag}</span></div><p>${s.objective}</p>
+ <div class="notice">${s.guard} Use de-identified details only.</div>
+ ${s.fields.map(f=>`<label>${f[1]}</label><textarea id="sf-${f[0]}" style="min-height:52px"></textarea>`).join("")}
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="generateSkill()">Generate worksheet</button>
+ <button class="btn ghost" onclick="copyOut('skillOut')">Copy</button></div>
+ <div id="skillWrap" style="display:none;margin-top:16px"><pre class="out" id="skillOut"></pre>
+ <div class="notice ok">Paste this into your AI assistant, or work through it yourself. Relevant knowledge from your base is attached below the scenario.</div></div></div>`;
+ $("skillRunner").scrollIntoView({behavior:"smooth"});}
+function relevantCards(text){const words=text.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3);
+ return state.cards.map(c=>({c,score:words.filter(w=>(c.title+" "+c.content+" "+c.tags+" "+c.category).toLowerCase().includes(w)).length}))
+  .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.c);}
+function generateSkill(){const s=currentSkill;const vals=s.fields.map(f=>[f[1],$("sf-"+f[0]).value.trim()]);
+ const scenario=vals.map(v=>v[1]).join(" ");
+ const rel=relevantCards(scenario+" "+s.name);
+ const missing=vals.filter(v=>!v[1]).map(v=>v[0]);
+ const out=[`# ${s.name} — worksheet`,"",`Objective: ${s.objective}`,"","## Scenario (de-identified)",
+  ...vals.map(v=>`- ${v[0]}: ${v[1]||"[missing — to confirm]"}`),"",
+  "## Missing information",...(missing.length?missing.map(m=>"- "+m):["- None flagged; still verify before acting."]),"",
+  "## Produce these outputs, in order",...s.outputs.map((o,i)=>`${i+1}. ${o}`),"",
+  "## Rules","- Separate Facts / Assumptions / Missing Information.",
+  "- Verified knowledge outranks AI suggestion; label Official Requirements / Personal Experience / Best Practice / AI Suggestions.",
+  "- Never invent official SOP, customer facts or commitments.","- "+s.guard,"",
+  "## Relevant knowledge from my base",
+  ...(rel.length?rel.map(c=>`- [${c.source} · ${c.verified}] ${c.title}: ${c.content}`):["- No matching cards yet — capture one after this scenario."]),"",
+  "## Afterward","- Capture one new Knowledge Card from what you learned."].join("\n");
+ $("skillOut").textContent=out;$("skillWrap").style.display="block";toast("Worksheet ready");}
+
+/* Knowledge */
+function fillSelect(id,items,keep){const el=$(id);const cur=el.value;el.innerHTML=(keep?el.querySelector("option").outerHTML:"")+items.map(i=>`<option>${i}</option>`).join("");el.value=cur;}
+fillSelect("kCategory",CATEGORIES,true);fillSelect("kSource",SOURCES,true);
+fillSelect("fCategory",CATEGORIES,false);fillSelect("fSource",SOURCES,false);
+function renderCards(){const q=$("kSearch").value.toLowerCase(),cat=$("kCategory").value,src=$("kSource").value;
+ const list=state.cards.filter(c=>(!cat||c.category===cat)&&(!src||c.source===src)&&
+  (!q||(c.title+" "+c.content+" "+c.tags+" "+c.situation).toLowerCase().includes(q)));
+ $("cardGrid").innerHTML=list.map(cardHTML).join("")||`<div class="card"><h3>No cards match</h3><p>Try another search, or capture the first card for this topic.</p></div>`;}
+let editingId=null;
+function openCardForm(id){editingId=id||null;const c=state.cards.find(x=>x.id===id);
+ $("cardFormTitle").textContent=c?"Edit knowledge card":"Capture knowledge";
+ $("fRaw").value="";$("fTitle").value=c?c.title:"";$("fCategory").value=c?c.category:CATEGORIES[0];
+ $("fSource").value=c?c.source:"Personal Experience";$("fSituation").value=c?c.situation:"";
+ $("fContent").value=c?c.content:"";$("fTags").value=c?c.tags:"";$("fVerified").value=c?c.verified:"Unverified";
+ $("cardModal").classList.add("open");}
+function closeCardForm(){$("cardModal").classList.remove("open");}
+$("cardModal").addEventListener("click",e=>{if(e.target.id==="cardModal")closeCardForm();});
+function structureRaw(){const raw=$("fRaw").value.trim();if(!raw)return toast("Paste a note first");
+ const first=raw.split(/[.\n。]/)[0].trim();
+ if(!$("fTitle").value)$("fTitle").value=first.length>70?first.slice(0,70)+"…":first;
+ $("fContent").value="Key learning: "+raw+"\nRecommended practice: [what will you do next time?]";
+ if($("fSource").value==="Official SOP")$("fSource").value="Personal Experience";
+ toast("Draft structured — review, then save");}
+function saveCard(){const title=$("fTitle").value.trim(),content=$("fContent").value.trim();
+ if(!title||!content)return toast("Title and content are required");
+ const data={title,content,category:$("fCategory").value,source:$("fSource").value,situation:$("fSituation").value.trim(),
+  tags:$("fTags").value.trim(),verified:$("fVerified").value};
+ if(editingId)Object.assign(state.cards.find(c=>c.id===editingId),data);
+ else state.cards.push({id:"kc"+Date.now(),created:new Date().toISOString().slice(0,10),...data});
+ save();renderCards();closeCardForm();toast("Knowledge Card saved");}
+function deleteCard(id){if(!confirm("Delete this Knowledge Card?"))return;
+ state.cards=state.cards.filter(c=>c.id!==id);save();renderCards();toast("Card deleted");}
+
+/* Playbooks */
+function renderPlaybooks(){$("playbookGrid").innerHTML=PLAYBOOKS.map(p=>{const checks=state.playbooks[p.id]||{};
+ return`<div class="card"><h3>${p.name}</h3><p><b>Objective:</b> ${p.objective}<br><b>When:</b> ${p.when}</p>
+ ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked)"><span>${i+1}. ${s}</span></label>`).join("")}
+ <div class="notice"><b>Common mistakes:</b> ${p.mistakes}</div>
+ <button class="btn ghost small" onclick="resetPlaybook('${p.id}')">Reset for next run</button></div>`;}).join("");}
+function toggleStep(id,i,v){state.playbooks[id]=state.playbooks[id]||{};state.playbooks[id][i]=v;save();renderPlaybooks();}
+function resetPlaybook(id){state.playbooks[id]={};save();renderPlaybooks();toast("Playbook reset");}
+
+/* Communication */
+function draftMessage(){const lang=$("cLang").value,type=$("cType").value,tone=$("cTone").value;
+ const obj=$("cObjective").value.trim()||"[to confirm: objective]";
+ const facts=$("cFacts").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ const next=$("cNext").value.trim()||"[to confirm: owner + next step]";
+ const factLines=facts.length?facts:["[to confirm: confirmed facts]"];
+ let out="";
+ if(lang==="ja"){out=`件名：${obj}\n\nお世話になっております。\n\n${obj}についてご連絡いたします。\n\n${factLines.map(f=>"・"+f).join("\n")}\n\n次のステップ：${next}\n\nご不明点がございましたら、お気軽にお知らせください。\nよろしくお願いいたします。`;}
+ else if(lang==="zh"){out=`主题：${obj}\n\n您好，\n\n关于${obj}，同步如下：\n\n${factLines.map(f=>"- "+f).join("\n")}\n\n下一步：${next}\n\n如有疑问，请随时与我联系。谢谢。`;}
+ else{out=`Subject: ${obj}\n\nHello,\n\nI am writing to ${obj.charAt(0).toLowerCase()+obj.slice(1)}.\n\n${factLines.map(f=>"- "+f).join("\n")}\n\nNext step: ${next}\n\nPlease let me know if you have any questions.\n\nBest regards`;}
+ $("cOut").textContent=`[${type} · ${tone}]\n\n`+out;$("cWrap").style.display="block";toast("Draft ready — check before sending");}
+
+/* Advisor */
+function lines(id){return $(id).value.split("\n").map(s=>s.trim()).filter(Boolean);}
+function draftAdvice(){const sec=(t,arr,fallback)=>`## ${t}\n`+(arr.length?arr.map(x=>"- "+x).join("\n"):"- "+fallback);
+ const out=["# Technical Advisory Worksheet","",
+  "## Situation Analysis",($("aSituation").value.trim()||"[to confirm: situation]"),"",
+  sec("Known Facts",lines("aFacts"),"[none recorded yet]"),"",
+  sec("Assumptions",lines("aAssumptions"),"[none recorded — check you are not treating guesses as facts]"),"",
+  sec("Missing Information",lines("aMissing"),"[what do you still need to ask?]"),"",
+  sec("Potential Risks",lines("aRisks"),"[impact if unresolved?]"),"",
+  "## Recommended Approach","[Based only on the facts above; label Best Practice vs AI Suggestion.]","",
+  "## Customer-facing Explanation","[Plain language, no unconfirmed commitments.]","",
+  "## Next Steps","- [Owner + action + timing, only if confirmed]"].join("\n");
+ $("aOut").textContent=out;$("aWrap").style.display="block";toast("Worksheet ready");}
+function saveAdviceAsCard(){if(!$("aOut").textContent)draftAdvice();
+ state.cards.push({id:"kc"+Date.now(),title:($("aSituation").value.trim().slice(0,60)||"Technical advisory note"),
+  category:"Technical",source:"Personal Experience",situation:"Technical advisory",content:$("aOut").textContent,
+  tags:"advisory",verified:"Unverified",created:new Date().toISOString().slice(0,10)});
+ save();renderCards();toast("Saved to Knowledge Base");}
+
+/* Export / import / clear */
+function download(name,text,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);}
+function exportJSON(){download("my-taa-workspace.json",JSON.stringify({product:"My TAA Workspace",exported:new Date().toISOString(),cards:state.cards},null,2),"application/json");toast("Backup exported");}
+function exportMD(){const md="# My TAA Workspace — Knowledge Base\n\n"+state.cards.map(c=>
+ `## ${c.title}\n- Category: ${c.category}\n- Source Type: ${c.source}\n- Situation: ${c.situation||"-"}\n- Tags: ${c.tags||"-"}\n- Verification: ${c.verified}\n\n${c.content}\n`).join("\n---\n\n");
+ download("my-taa-knowledge-base.md",md,"text/markdown");toast("Markdown exported");}
+function importJSON(input){const file=input.files[0];if(!file)return;const r=new FileReader();
+ r.onload=()=>{try{const data=JSON.parse(r.result);const cards=Array.isArray(data)?data:data.cards;
+  if(!Array.isArray(cards))throw new Error("bad file");
+  const ids=new Set(state.cards.map(c=>c.id));let added=0;
+  cards.forEach(c=>{if(c&&c.title&&c.content&&!ids.has(c.id)){state.cards.push({id:c.id||"kc"+Date.now()+added,category:CATEGORIES.includes(c.category)?c.category:"Technical",
+   source:SOURCES.includes(c.source)?c.source:"Personal Experience",situation:c.situation||"",tags:c.tags||"",
+   verified:c.verified||"Unverified",title:String(c.title),content:String(c.content)});added++;}});
+  save();renderCards();toast(added+" card(s) imported");}catch(e){toast("Import failed — not a valid workspace JSON");}};
+ r.readAsText(file);input.value="";}
+function clearAll(){if(!confirm("Clear all your cards, routine and playbook progress from this browser? Export a backup first if you need one."))return;
+ localStorage.removeItem(KEY);state=load();save();renderAll();toast("Workspace reset to seed cards");}
+function copyOut(id){const el=$(id);if(!el||!el.textContent)return toast("Generate something first");
+ navigator.clipboard.writeText(el.textContent).then(()=>toast("Copied")).catch(()=>toast("Copy failed — select the text manually"));}
+
+function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
+renderAll();
+</script>
+</body>
+</html>
