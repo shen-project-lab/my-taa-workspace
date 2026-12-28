@@ -176,12 +176,12 @@ nav button.active .ic{color:#2563eb}
   <div class="logo"><div class="mark" aria-hidden="true"></div><div><b>My TAA<br>Workspace</b><span>Your personal workspace for smarter technical advisory.</span></div></div>
   <nav id="nav">
     <button data-view="home" class="active"><span class="ic">⌂</span>Home</button>
-    <button data-view="lifecycle"><span class="ic">◎</span>Customer Lifecycle</button>
-    <button data-view="communication"><span class="ic">✉</span>Communication</button>
-    <button data-view="advisor"><span class="ic">♡</span>Technical Advisor</button>
-    <button data-view="skills"><span class="ic">▦</span>Skills Library</button>
-    <button data-view="knowledge"><span class="ic">▤</span>Knowledge Base</button>
     <button data-view="playbooks"><span class="ic">⚑</span>Playbooks</button>
+    <button data-view="knowledge"><span class="ic">▤</span>Knowledge</button>
+    <button data-view="assistant"><span class="ic">✦</span>AI Assistant</button>
+    <button data-view="growth"><span class="ic">↗</span>My Growth</button>
+    <button data-view="lifecycle"><span class="ic">◎</span>Customer Lifecycle</button>
+    <button data-view="skills"><span class="ic">▦</span>Skills Library</button>
     <button data-view="settings"><span class="ic">⚙</span>Settings</button>
   </nav>
   <div class="side-note"><b style="color:#fff">Personal · Local · No login</b><br>Everything you write here is saved only in this browser, on this device. Nothing is uploaded, and no one else can see your workspace.</div>
@@ -310,6 +310,38 @@ nav button.active .ic{color:#2563eb}
   </div>
 </section>
 
+
+<!-- ASSISTANT -->
+<section class="view" id="view-assistant">
+  <h2>AI Assistant</h2><p class="sub">Generate · Retrieve · Organize · Improve. Describe what you need — the Assistant finds your Situation Cards, calls the right Playbook, uses its template and drafts for your review. It never sends anything for you.</p>
+  <div class="card ai-panel">
+    <label>What do you need?</label>
+    <textarea id="asInput" placeholder="I need to follow up with a customer regarding a delayed technical investigation."></textarea>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="assistantRun()">Ask Assistant</button>
+    <button class="btn soft" onclick="searchKnowledgeAssistant()">Search my knowledge</button>
+    <button class="btn soft" onclick="runPlaybookAssistant()">Run a Playbook</button>
+    <button class="btn ghost" onclick="openCapture()">Capture experience</button></div>
+    <div id="asOut" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- GROWTH -->
+<section class="view" id="view-growth">
+  <h2>My Growth</h2><p class="sub">Not just what you did — what you learned, what you can now do independently, and what to improve next. Scores combine your self-assessment with real evidence, never AI opinion alone.</p>
+  <div class="grid" id="growthStats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+  <div class="home-grid">
+    <div class="panel"><div class="panel-head"><h3>Skill Development</h3></div><div id="skillMatrix"></div>
+      <p style="color:var(--muted);font-size:12.5px">Score = 60% your self-assessment + 40% evidence (cards, playbooks, practice). Move the slider as you grow; add evidence notes below.</p></div>
+    <div class="panel"><div class="panel-head"><h3>My Milestones</h3></div><div id="milestoneList"></div>
+      <div class="row" style="margin-top:12px"><input type="text" id="newMilestone" placeholder="Add a milestone..." style="flex:1"><button class="btn soft" onclick="addMilestone()">Add</button></div></div>
+    <div class="panel"><div class="panel-head"><h3>Progress Timeline</h3></div><div id="growthTimeline"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Growth Review</h3></div>
+      <p style="color:var(--muted);font-size:14px">A monthly review built from your cards, completed playbooks, practice and self-assessment.</p>
+      <button class="btn" onclick="growthReview()">Generate my review</button>
+      <div id="growthReviewOut" style="margin-top:14px"></div></div>
+  </div>
+</section>
+
 <!-- SETTINGS -->
 <section class="view" id="view-settings">
   <h2>Settings &amp; Privacy</h2><p class="sub">This is a static web page. There is no account, no server database and no tracking in this workspace.</p>
@@ -339,6 +371,10 @@ nav button.active .ic{color:#2563eb}
   </div>
   <label>Situation</label><input type="text" id="fSituation" placeholder="e.g. Customer Onboarding">
   <label>Content <span>— key learning + recommended practice</span></label><textarea id="fContent"></textarea>
+  <label>Recommended Approach</label><textarea id="fApproach" placeholder="Step by step, what should I do?"></textarea>
+  <label>Key Considerations</label><textarea id="fConsiderations" style="min-height:56px" placeholder="What must I watch out for?"></textarea>
+  <label>Example <span>— wording or a real (de-identified) example</span></label><textarea id="fExample" style="min-height:56px"></textarea>
+  <label>Related Playbook</label><input type="text" id="fRelated" placeholder="e.g. Customer Communication Playbook">
   <label>Tags <span>— comma separated</span></label><input type="text" id="fTags" placeholder="stakeholder, onboarding">
   <label>Verification status</label><select id="fVerified"><option>Unverified</option><option>Verified by experience</option><option>Verified against official source</option></select>
   <div class="row" style="margin-top:18px"><button class="btn" onclick="saveCard()">Save card</button><button class="btn ghost" onclick="closeCardForm()">Cancel</button></div>
@@ -359,6 +395,9 @@ nav button.active .ic{color:#2563eb}
   <label>When to use</label><input type="text" id="pbWhen" placeholder="e.g. Last week of every month">
   <label>Steps <span>— one step per line, these become the checklist</span></label>
   <textarea id="pbSteps" style="min-height:150px" placeholder="Review customer outcomes&#10;Prepare insights&#10;Agree next actions"></textarea>
+  <label>SOP source</label><select id="pbSopSource"><option>Personal SOP</option><option>Official SOP</option><option>AI Suggestions</option></select>
+  <label>Templates <span>— one per line, e.g. Kickoff Agenda</span></label><textarea id="pbTemplates" style="min-height:64px" placeholder="Kickoff Agenda&#10;Customer Introduction&#10;Information Collection Template"></textarea>
+  <label>Tips &amp; Lessons Learned</label><textarea id="pbTips" style="min-height:64px" placeholder="Easy to forget, hard-won lessons..."></textarea>
   <label>Common mistakes</label><input type="text" id="pbMistakes" placeholder="What usually goes wrong?">
   <div class="row" style="margin-top:18px"><button class="btn" onclick="savePlaybook()">Save Playbook</button><button class="btn ghost" onclick="closePlaybookForm()">Cancel</button></div>
 </div></div>
@@ -368,7 +407,7 @@ nav button.active .ic{color:#2563eb}
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CATEGORIES=["Onboarding","Go-Live","Communication","Technical","Customer Management","Value Creation"];
+const CATEGORIES=["Onboarding","Go-Live","Communication","Case & Escalation","Technical","Customer Management","Value Creation"];
 const SOURCES=["Official SOP","Personal Experience","Best Practice","AI Suggestion","Verified Knowledge"];
 const KEY="myTaaWorkspace.v1";
 const seedCards=[
@@ -377,6 +416,18 @@ const seedCards=[
  {id:"kc3",title:"Purpose first, then facts, then next step",category:"Communication",source:"Best Practice",situation:"Customer email / update",content:"Enterprise-ready structure: one-line purpose, confirmed facts, customer impact, what we are doing, owner + next step + timing (only if confirmed). Never promise unconfirmed dates, root causes or roadmap items.",tags:"email, structure",verified:"Unverified",created:"Seed"},
  {id:"kc4",title:"Separate facts, assumptions, missing information",category:"Technical",source:"Best Practice",situation:"Technical advisory",content:"Before recommending, write three lists: Known Facts, Assumptions, Missing Information. Most weak advisory answers come from treating an assumption as a fact.",tags:"analysis, advisory",verified:"Unverified",created:"Seed"},
  {id:"kc5",title:"Capture one card after every customer meeting",category:"Value Creation",source:"Best Practice",situation:"End of day / weekly routine",content:"After a customer meeting, capture one Knowledge Card while memory is fresh: situation, key learning, recommended practice. Small, regular capture beats occasional big write-ups.",tags:"habit, capture",verified:"Unverified",created:"Seed"}
+];
+
+const SITUATION_SEEDS=[
+ {id:"sc1",title:"Customer is unhappy with case progress",category:"Communication",source:"Best Practice",situation:"Customer unhappy with case progress",content:"Acknowledge impact first, state confirmed facts, explain what is being done, give the next update time you can keep.",approach:"1. Acknowledge impact and frustration\n2. Separate confirmed facts from what is still unknown\n3. State current actions and owner\n4. Commit to a next update time, then keep it",considerations:"Do not promise a root cause or fix date you cannot confirm. Silence makes it worse than bad news.",example:"I understand the delay is affecting your team. Here is what we have confirmed so far, what we are doing next, and I will update you again by [time].",related:"Customer Communication Playbook",tags:"communication, escalation, follow-up",verified:"Unverified",created:"Seed"},
+ {id:"sc2",title:"How to communicate technical delays",category:"Communication",source:"Best Practice",situation:"Technical investigation is delayed",content:"Explain the reason category, customer impact, mitigation and next checkpoint — early, not at the deadline.",approach:"Notify early, explain impact, offer mitigation, set the next checkpoint.",considerations:"Never let the customer discover the delay themselves.",example:"The investigation needs more time because [reason]. Impact: [impact]. Next update: [time].",related:"Customer Communication Playbook",tags:"communication, delay",verified:"Unverified",created:"Seed"},
+ {id:"sc3",title:"How to explain a complex technical issue",category:"Communication",source:"Best Practice",situation:"Explaining complexity to a non-technical stakeholder",content:"Start with impact and analogy, then mechanism, then options. Check understanding before detail.",approach:"Impact first, one analogy, then the mechanism in plain words, then choices.",considerations:"Avoid jargon; do not hide uncertainty behind complexity.",example:"Think of it as [analogy]. That is why [impact], and our options are [A/B].",related:"Technical Advisor",tags:"communication, technical",verified:"Unverified",created:"Seed"},
+ {id:"sc4",title:"When to involve Support Engineers",category:"Case & Escalation",source:"Best Practice",situation:"Deciding whether to escalate to Support",content:"Involve Support when impact is high, investigation stalls, or specialised depth is needed — with a clear summary ready.",approach:"Prepare impact, timeline, what was tried, and the exact ask before escalating.",considerations:"Escalation without a summary slows everyone down.",example:"Impact, timeline, steps tried, current hypothesis, specific request.",related:"Escalation Playbook",tags:"escalation, support",verified:"Unverified",created:"Seed"},
+ {id:"sc5",title:"How to coordinate an escalation",category:"Case & Escalation",source:"Best Practice",situation:"Coordinating an active escalation",content:"One owner, one update cadence, one shared fact list. Keep customer and internal views consistent.",approach:"Name the owner, agree update cadence, maintain confirmed-facts list.",considerations:"Inconsistent updates destroy trust faster than the issue itself.",example:"Owner: [name]. Updates every [cadence]. Confirmed facts: [...].",related:"Escalation Playbook",tags:"escalation, coordination",verified:"Unverified",created:"Seed"},
+ {id:"sc6",title:"How to follow up on pending investigations",category:"Case & Escalation",source:"Best Practice",situation:"Investigation pending with no news",content:"A no-news update on schedule is still an update. Restate status, next step and next checkpoint.",approach:"Update on schedule even without progress; restate next checkpoint.",considerations:"Do not invent progress to fill the silence.",example:"No new findings yet. Next step is [step]; I will update again by [time].",related:"Customer Communication Playbook",tags:"follow-up, investigation",verified:"Unverified",created:"Seed"},
+ {id:"sc7",title:"How to identify proactive opportunities",category:"Technical",source:"Best Practice",situation:"Looking for value-added opportunities",content:"Look for repeated pain, unused features, upcoming changes and risk patterns in the customer's environment.",approach:"Review incidents, adoption gaps and upcoming changes; pick one small win first.",considerations:"Tie every suggestion to a customer outcome, not a feature list.",example:"We noticed [pattern]. A small change could [outcome]. Shall we try it?",related:"Ongoing Advisory",tags:"proactive, value",verified:"Unverified",created:"Seed"},
+ {id:"sc8",title:"How to prepare a technical workshop",category:"Technical",source:"Best Practice",situation:"Preparing a customer workshop",content:"Define audience, outcome and pre-work first; design exercises around the customer's real scenarios.",approach:"Outcome, audience, agenda, hands-on exercise, follow-up actions.",considerations:"A workshop without a decision or artefact at the end is just a presentation.",example:"By the end, we will have decided [decision] and agreed [actions].",related:"Technical Advisor",tags:"workshop, technical",verified:"Unverified",created:"Seed"},
+ {id:"sc9",title:"How to recommend product best practices",category:"Technical",source:"Best Practice",situation:"Recommending best practices",content:"Connect the practice to the customer's risk or goal, show trade-offs, start with a pilot.",approach:"Risk/goal first, trade-offs honest, pilot small, measure.",considerations:"Best practice is not one-size-fits-all; context decides.",example:"Given [goal], we recommend [practice]. Trade-off: [trade-off]. Pilot: [scope].",related:"Ongoing Advisory",tags:"best-practice, advisory",verified:"Unverified",created:"Seed"}
 ];
 const SKILLS=[
  {id:"onboarding",name:"Customer Onboarding",tag:"Lifecycle",objective:"Prepare and run a professional Onboarding / Kickoff with clear expectations and next steps.",
@@ -403,13 +454,13 @@ const PLAYBOOKS=[
 const ROUTINE=["Review today's meetings","Prepare customer discussions","Review important follow-ups","Check personal notes","End-of-day reflection — capture one card"];
 
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.cards))return s;}catch(e){}
- return{cards:seedCards,routine:{date:"",checks:{}},playbooks:{}};}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.cards)){const ids=new Set(s.cards.map(c=>c.id));SITUATION_SEEDS.forEach(c=>{if(!ids.has(c.id))s.cards.push(c);});return s;}}catch(e){}
+ return{cards:seedCards.concat(SITUATION_SEEDS),routine:{date:"",checks:{}},playbooks:{}};}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats();}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2400);}
 function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{go(b.dataset.view);if(b.dataset.view==="growth")renderGrowth();});
 
 /* Home */
 const QUICK=[["Onboard a<br>customer","👥","onboard"],
@@ -427,6 +478,10 @@ function renderStats(){$("stats").innerHTML=`<b>${state.cards.length}</b> Knowle
 function cardHTML(c){const badge=c.source==="Official SOP"?"amber":(c.verified&&c.verified!=="Unverified"?"green":"grey");
  return`<div class="card"><div class="row"><span class="badge">${esc(c.category)}</span><span class="badge ${badge}">${esc(c.source)}</span></div>
  <h3 style="margin-top:10px">${esc(c.title)}</h3><p>${esc(c.content)}</p>
+ ${c.approach?`<p style="font-size:13px"><b>Recommended Approach:</b><br>${esc(c.approach).replace(/\n/g,"<br>")}</p>`:""}
+ ${c.considerations?`<p style="font-size:13px"><b>Key Considerations:</b> ${esc(c.considerations)}</p>`:""}
+ ${c.example?`<p style="font-size:13px"><b>Example:</b> <i>${esc(c.example)}</i></p>`:""}
+ ${c.related?`<p style="font-size:12.5px">Related Playbook: <b>${esc(c.related)}</b></p>`:""}
  <p style="font-size:12.5px">${c.situation?"Situation: "+esc(c.situation)+" · ":""}${esc(c.verified||"Unverified")}${c.tags?" · #"+esc(c.tags).replace(/,\s*/g," #"):""}</p>
  <div class="row"><button class="btn soft small" onclick="openCardForm('${c.id}')">Edit</button><button class="btn danger small" onclick="deleteCard('${c.id}')">Delete</button></div></div>`;}
 function renderRecent(){$("recentCards").innerHTML=state.cards.slice(-3).reverse().map(cardHTML).join("")||"<p>No cards yet.</p>";}
@@ -480,6 +535,8 @@ function openCardForm(id){editingId=id||null;const c=state.cards.find(x=>x.id===
  $("fRaw").value="";$("fTitle").value=c?c.title:"";$("fCategory").value=c?c.category:CATEGORIES[0];
  $("fSource").value=c?c.source:"Personal Experience";$("fSituation").value=c?c.situation:"";
  $("fContent").value=c?c.content:"";$("fTags").value=c?c.tags:"";$("fVerified").value=c?c.verified:"Unverified";
+ $("fApproach").value=c?(c.approach||""):"";$("fConsiderations").value=c?(c.considerations||""):"";
+ $("fExample").value=c?(c.example||""):"";$("fRelated").value=c?(c.related||""):"";
  $("cardModal").classList.add("open");}
 function closeCardForm(){$("cardModal").classList.remove("open");}
 $("cardModal").addEventListener("click",e=>{if(e.target.id==="cardModal")closeCardForm();});
@@ -492,7 +549,8 @@ function structureRaw(){const raw=$("fRaw").value.trim();if(!raw)return toast("P
 function saveCard(){const title=$("fTitle").value.trim(),content=$("fContent").value.trim();
  if(!title||!content)return toast("Title and content are required");
  const data={title,content,category:$("fCategory").value,source:$("fSource").value,situation:$("fSituation").value.trim(),
-  tags:$("fTags").value.trim(),verified:$("fVerified").value};
+  tags:$("fTags").value.trim(),verified:$("fVerified").value,approach:$("fApproach").value.trim(),
+  considerations:$("fConsiderations").value.trim(),example:$("fExample").value.trim(),related:$("fRelated").value.trim()};
  if(editingId)Object.assign(state.cards.find(c=>c.id===editingId),data);
  else state.cards.push({id:"kc"+Date.now(),created:new Date().toISOString().slice(0,10),...data});
  save();renderCards();closeCardForm();toast("Knowledge Card saved");}
@@ -798,9 +856,9 @@ function showPlaybookAssistant(p){go("home");const panel=$("guidedPanel");panel.
  ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked);setTimeout(()=>showPlaybookAssistant(allPlaybooks().find(x=>x.id==='${p.id}')),50)"><span>${i+1}. ${esc(s)}</span></label>`).join("")}
  <div class="row" style="margin-top:14px"><button class="btn soft" onclick="go('playbooks')">Open in Playbooks</button><button class="btn ghost" onclick="openCapture()">Capture what you learn</button></div>`;
  panel.scrollIntoView({behavior:"smooth"});}
-function runPlaybookAssistant(){const q=($("aiInput").value||$("askInput").value||"").trim();
+function runPlaybookAssistant(){const q=(($("asInput")?$("asInput").value:"")||$("aiInput").value||$("askInput").value||"").trim();
  const p=matchPlaybook(q)||allPlaybooks()[0];showPlaybookAssistant(p);}
-function searchKnowledgeAssistant(){const q=($("aiInput").value||$("askInput").value||"").trim();
+function searchKnowledgeAssistant(){const q=(($("asInput")?$("asInput").value:"")||$("aiInput").value||$("askInput").value||"").trim();
  const rel=q?relevantCards(q):state.cards.slice(-3).reverse();
  go("home");const panel=$("guidedPanel");panel.style.display="block";
  panel.innerHTML=`<div class="row"><h3 style="font-size:20px">From your Knowledge Base</h3><div class="spacer"></div><button class="btn ghost small" onclick="closeGuided()">Close</button></div>
@@ -822,7 +880,118 @@ function structureRaw(){const raw=$("fRaw").value.trim();if(!raw)return toast("P
  $("fContent").value="Situation: "+raw+"\nKey learning: [what did this teach you?]\nRecommended practice: [what will you do next time?]";
  $("fSource").value="Personal Experience";$("fVerified").value="Unverified";
  toast("Draft structured — review, then save");}
-function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
+
+/* ===== Playbook unified structure, Assistant, My Growth ===== */
+const PB_EXTRA={
+ "pb-onboarding":{sopSource:"Personal SOP",templates:["Kickoff Agenda","Customer Introduction","Information Collection Template"],tips:"Confirm technical + business contacts in the first meeting; missing either one delays everything later."},
+ "pb-golive":{sopSource:"Personal SOP",templates:["Go-Live Confirmation Email","First 30 Days Plan","Readiness Summary"],tips:"Unknown is not completed. Test the escalation path, do not just list it."}
+};
+function pbExtra(p){return{sopSource:p.sopSource||(PB_EXTRA[p.id]||{}).sopSource||"Personal SOP",
+ templates:p.templates||(PB_EXTRA[p.id]||{}).templates||[],tips:p.tips||(PB_EXTRA[p.id]||{}).tips||""};}
+function renderPlaybooks(){const list=allPlaybooks();
+ $("playbookGrid").innerHTML=list.map(p=>{const checks=state.playbooks[p.id]||{};const done=p.steps.filter((s,i)=>checks[i]).length;const ex=pbExtra(p);
+ const sopBadge=ex.sopSource==="Official SOP"?"amber":ex.sopSource==="AI Suggestions"?"grey":"green";
+ return`<div class="card"><div class="row"><h3 style="margin:0">${esc(p.name)}</h3><span class="badge ${sopBadge}">${esc(ex.sopSource)}</span><span class="badge">${done}/${p.steps.length} done</span></div>
+ <p><b>SOP — Objective:</b> ${esc(p.objective)}<br><b>When:</b> ${esc(p.when)}</p>
+ <h4 style="margin:14px 0 4px">Checklist</h4>
+ ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked)"><span>${i+1}. ${esc(s)}</span></label>`).join("")}
+ ${ex.templates.length?`<h4 style="margin:14px 0 6px">Templates</h4><div class="chips">${ex.templates.map(t=>`<button class="chip" onclick="usePbTemplate('${p.id}','${esc(t)}')">${esc(t)}</button>`).join("")}</div>`:""}
+ <h4 style="margin:14px 0 6px">Drafts</h4>
+ <div class="row"><input type="text" id="draft-${p.id}" placeholder="Scenario for a draft, e.g. follow up after kickoff" style="flex:1"><button class="btn soft small" onclick="pbDraft('${p.id}')">Generate draft</button></div>
+ <div id="draftOut-${p.id}"></div>
+ ${ex.tips?`<div class="notice ok"><b>Tips &amp; Lessons Learned:</b> ${esc(ex.tips)}</div>`:""}
+ ${p.mistakes?`<div class="notice"><b>Common mistakes:</b> ${esc(p.mistakes)}</div>`:""}
+ <div class="row"><button class="btn ghost small" onclick="resetPlaybook('${p.id}')">Reset for next run</button>
+ ${p.custom?`<button class="btn soft small" onclick="openPlaybookForm('${p.id}')">Edit</button><button class="btn danger small" onclick="deletePlaybook('${p.id}')">Delete</button>`:`<button class="btn soft small" onclick="copyPlaybook('${p.id}')">Copy &amp; customise</button>`}</div></div>`;}).join("");}
+function usePbTemplate(id,name){const p=allPlaybooks().find(x=>x.id===id);
+ $("draftOut-"+id).innerHTML=`<pre class="out">${esc("# "+name+"\nPlaybook: "+p.name+"\nObjective: "+p.objective+"\n\n[Fill in for your scenario — de-identified only]\n\nSteps:\n"+p.steps.map((s,i)=>(i+1)+". "+s).join("\n"))}</pre>`;}
+function pbDraft(id){const p=allPlaybooks().find(x=>x.id===id);const scenario=$("draft-"+id).value.trim()||"general follow-up";
+ const rel=relevantCards(p.name+" "+scenario);
+ $("draftOut-"+id).innerHTML=`<pre class="out" id="pbDraftText-${id}">${esc("Subject: "+scenario+"\n\nHello,\n\nFollowing up on "+scenario+".\n\nConfirmed so far: [facts only]\nNext step: [owner + timing, once confirmed]\n\nPlease let me know if you have any questions.\n\nBest regards"+(rel.length?"\n\n— Based on your cards: "+rel.map(c=>c.title).join("; "):""))}</pre>
+ <div class="row"><button class="btn ghost small" onclick="copyOut('pbDraftText-${id}')">Copy draft</button><span style="font-size:12.5px;color:var(--muted)">Review and edit before sending — nothing is sent for you.</span></div>`;
+ logActivity("draft","Generated a draft from "+p.name);}
+/* playbook form extra fields */
+const _openPb=openPlaybookForm;
+openPlaybookForm=function(id){_openPb(id);const p=(state.customPlaybooks||[]).find(x=>x.id===id);const ex=p?pbExtra(p):{sopSource:"Personal SOP",templates:[],tips:""};
+ $("pbSopSource").value=ex.sopSource;$("pbTemplates").value=ex.templates.join("\n");$("pbTips").value=ex.tips;};
+const _savePb=savePlaybook;
+savePlaybook=function(){const before=(state.customPlaybooks||[]).length;_savePb();
+ const list=state.customPlaybooks||[];const target=editingPb?list.find(p=>p.id===editingPb):list[list.length-1];
+ if(target&&(list.length>before||editingPb)){target.sopSource=$("pbSopSource").value;
+  target.templates=$("pbTemplates").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  target.tips=$("pbTips").value.trim();save();renderPlaybooks();}
+ logActivity("playbook","Saved Playbook: "+$("pbName").value.trim());};
+
+/* Assistant: retrieve cards + call playbook + template + draft */
+function assistantRun(){const q=$("asInput").value.trim();if(!q)return toast("Describe what you need");
+ const rel=relevantCards(q);const pb=matchPlaybook(q)||(/follow|delay|investigat|unhappy|escalat/i.test(q)?allPlaybooks()[0]:null);
+ const template=pb?pbExtra(pb).templates[0]:null;
+ const draft="Subject: Follow-up\n\nHello,\n\nI am following up regarding "+q.replace(/\.$/,"")+".\n\nConfirmed so far: [facts only]\nWhat we are doing next: [action + owner]\nNext update: [time you can keep]\n\nThank you for your patience. Please let me know if anything is unclear.\n\nBest regards";
+ $("asOut").innerHTML=`
+ ${rel.length?`<h4>Relevant Situation Cards</h4><div class="kb-mini">${rel.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span> <span class="badge grey">${esc(c.source)}</span><h3 style="margin-top:10px;font-size:15px">${esc(c.title)}</h3><p style="font-size:13px">${esc(c.approach||c.content)}</p></div>`).join("")}</div>`:"<p>No matching cards yet — capture one after this.</p>"}
+ ${pb?`<div class="notice ok"><b>Playbook called:</b> ${esc(pb.name)} (${esc(pbExtra(pb).sopSource)})${template?" · Template: <b>"+esc(template)+"</b>":""} <button class="btn soft small" onclick="showPlaybookAssistant(allPlaybooks().find(x=>x.id==='${pb.id}'))">Open checklist</button></div>`:""}
+ <h4>Draft for your review</h4><pre class="out" id="asDraft">${esc(draft)}</pre>
+ <div class="row"><button class="btn ghost" onclick="copyOut('asDraft')">Copy draft</button>
+ <button class="btn soft" onclick="openCapture()">Capture what you learn</button>
+ <span style="font-size:12.5px;color:var(--muted)">Confirm and edit before sending — the Assistant never sends for you.</span></div>`;
+ logActivity("assistant","Assistant: "+q.slice(0,60));}
+
+/* Growth: recorded from day one */
+const GROWTH_SKILLS=["Customer Communication","Technical Advisory","Customer Onboarding","Proactive Engagement","Internal Collaboration"];
+const MILESTONE_SEEDS=["First Customer Onboarding","First Technical Advisory Session","Lead a Customer Workshop","First Go-Live","First Escalation Handled"];
+function ensureGrowth(){state.growth=state.growth||{self:{},evidence:{},milestones:{},customMilestones:[]};
+ state.activity=state.activity||[];state.practiced=state.practiced||[];}
+function logActivity(type,text){ensureGrowth();state.activity.unshift({date:new Date().toISOString().slice(0,10),type,text});
+ state.activity=state.activity.slice(0,200);save();}
+function evidenceScore(skill){const map={"Customer Communication":["Communication"],"Technical Advisory":["Technical"],
+ "Customer Onboarding":["Onboarding","Go-Live"],"Proactive Engagement":["Value Creation"],"Internal Collaboration":["Case & Escalation","Customer Management"]};
+ const cats=map[skill]||[];const cards=state.cards.filter(c=>cats.includes(c.category)&&c.created!=="Seed").length;
+ const practiced=state.practiced.length;return Math.min(100,cards*15+practiced*10);}
+function renderGrowth(){ensureGrowth();
+ const templatesCreated=(state.templates||[]).length+(state.customPlaybooks||[]).reduce((n,p)=>n+(p.templates||[]).length,0);
+ const stats=[[state.cards.length,"Knowledge Cards"],[allPlaybooks().length,"Playbooks"],[templatesCreated,"Templates Created"],[state.practiced.length,"Skills Practiced"]];
+ $("growthStats").innerHTML=stats.map(s=>`<div class="panel" style="text-align:center"><div style="font-size:36px;font-weight:750;color:#172554">${s[0]}</div><div style="color:var(--muted);font-size:13.5px">${s[1]}</div></div>`).join("");
+ $("skillMatrix").innerHTML=GROWTH_SKILLS.map(skill=>{const self=state.growth.self[skill]??30;const ev=evidenceScore(skill);
+  const score=Math.round(self*.6+ev*.4);
+  return`<div style="margin:14px 0"><div class="row"><b>${skill}</b><div class="spacer"></div><span>${score}%</span></div>
+  <div class="bar"><i style="width:${score}%"></i></div>
+  <div class="row" style="font-size:12.5px;color:var(--muted)"><span>Self-assessment</span>
+  <input type="range" min="0" max="100" value="${self}" style="flex:1" onchange="setSelf('${skill}',this.value)">
+  <span>${self}% · Evidence ${ev}%</span></div>
+  <input type="text" placeholder="Evidence / example case (de-identified)" value="${esc(state.growth.evidence[skill]||"")}" onchange="setEvidence('${skill}',this.value)" style="margin-top:6px"></div>`;}).join("");
+ const milestones=MILESTONE_SEEDS.concat(state.growth.customMilestones);
+ $("milestoneList").innerHTML=milestones.map(m=>`<label class="check ${state.growth.milestones[m]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${state.growth.milestones[m]?"checked":""} onchange="toggleMilestone('${esc(m)}',this.checked)"><span>${esc(m)}${state.growth.milestones[m]?" · "+state.growth.milestones[m]:""}</span></label>`).join("");
+ $("growthTimeline").innerHTML=state.activity.length?state.activity.slice(0,12).map(a=>`<div class="check"><span style="color:var(--muted);font-size:12.5px;flex:0 0 82px">${a.date}</span><span>${esc(a.text)}</span></div>`).join("")
+  :"<p style='color:var(--muted)'>Your timeline starts now — capture a card, run a Playbook or practice a Skill and it will be recorded here.</p>";}
+function setSelf(skill,v){ensureGrowth();state.growth.self[skill]=Number(v);save();renderGrowth();}
+function setEvidence(skill,v){ensureGrowth();state.growth.evidence[skill]=v;save();toast("Evidence saved");}
+function toggleMilestone(m,on){ensureGrowth();state.growth.milestones[m]=on?new Date().toISOString().slice(0,10):"";
+ if(on)logActivity("milestone","Milestone reached: "+m);save();renderGrowth();}
+function addMilestone(){const v=$("newMilestone").value.trim();if(!v)return;ensureGrowth();
+ state.growth.customMilestones.push(v);$("newMilestone").value="";save();renderGrowth();}
+function growthReview(){ensureGrowth();const month=new Date().toISOString().slice(0,7);
+ const recent=state.activity.filter(a=>a.date.startsWith(month));
+ const scores=GROWTH_SKILLS.map(s=>[s,Math.round((state.growth.self[s]??30)*.6+evidenceScore(s)*.4)]).sort((a,b)=>b[1]-a[1]);
+ const text=["# Growth Review — "+month,"",
+  "Strongest now: "+scores[0][0]+" ("+scores[0][1]+"%)",
+  "Next to improve: "+scores[scores.length-1][0]+" ("+scores[scores.length-1][1]+"%)","",
+  "This month you recorded "+recent.length+" growth activities:",
+  ...(recent.slice(0,8).map(a=>"- "+a.date+" "+a.text)||["- Nothing recorded yet"]),"" ,
+  "Knowledge Cards: "+state.cards.length+" · Playbooks: "+allPlaybooks().length+" · Skills practiced: "+state.practiced.length,"",
+  "Suggested focus: one Situation Card and one Playbook run in "+scores[scores.length-1][0]+" before next review."].join("\n");
+ $("growthReviewOut").innerHTML=`<pre class="out" id="growthReviewText">${esc(text)}</pre><div class="row"><button class="btn ghost small" onclick="copyOut('growthReviewText')">Copy review</button><button class="btn soft small" onclick="saveReviewCard()">Save as Knowledge Card</button></div>`;
+ window._growthReview=text;logActivity("review","Generated growth review "+month);}
+function saveReviewCard(){state.cards.push({id:"kc"+Date.now(),title:"Growth Review "+new Date().toISOString().slice(0,7),
+ category:"Value Creation",source:"AI Suggestion",situation:"Monthly growth review",content:window._growthReview||"",
+ tags:"growth, review",verified:"Unverified",created:new Date().toISOString().slice(0,10)});
+ save();renderCards();toast("Review saved as AI Suggestion card");}
+/* record practice + capture/card activity */
+const _startGuided=startGuided;
+startGuided=function(task,preset,context){ensureGrowth();if(!state.practiced.includes(task))state.practiced.push(task);save();_startGuided(task,preset,context);};
+const _saveCard=saveCard;
+saveCard=function(){const before=state.cards.length;_saveCard();
+ if(state.cards.length>before)logActivity("capture","Captured knowledge: "+state.cards[state.cards.length-1].title);};
+function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();renderGrowth();}
 renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
 </body>
