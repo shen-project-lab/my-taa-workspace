@@ -80,43 +80,145 @@ footer{color:#80868b;font-size:12.5px;line-height:1.7;margin-top:36px;border-top
 .sheet{background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:26px;box-shadow:0 24px 38px rgba(0,0,0,.2)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202124;color:#e8eaed;padding:12px 20px;border-radius:8px;font-size:14px;display:none;z-index:30;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 @media(max-width:820px){.layout{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static;padding:14px;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;flex-wrap:wrap}nav button{border-radius:999px;margin-right:0;padding:8px 14px;font-size:13.5px}.side-note{display:none}main{padding-top:18px}}
+
+/* Reference UI: soft pastel workspace */
+body{background:linear-gradient(135deg,#f7faff 0%,#eef4ff 55%,#f3efff 100%)}
+aside{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-right:1px solid #e3ebfb}
+.mark{border:0;box-shadow:none;background:linear-gradient(135deg,#7aa7ff,#4f7df9 55%,#9b7bff);color:transparent;border-radius:42% 58% 55% 45%/48% 42% 58% 52%}
+.mark::after{display:none}
+.logo b{font-size:16px;line-height:1.25;color:#172554}
+nav button{display:flex;align-items:center;gap:11px;border-radius:12px;margin-right:0;color:#334155}
+nav button .ic{width:20px;text-align:center;font-size:16px;color:#64748b}
+nav button.active{background:#dbeafe;color:#1d4ed8;font-weight:600}
+nav button.active .ic{color:#2563eb}
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.topsearch{flex:1;max-width:640px;position:relative}
+.topsearch input{border-radius:999px;background:rgba(226,236,255,.75);border-color:transparent;padding:13px 20px 13px 44px}
+.topsearch::before{content:"⌕";position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:20px;color:#64748b}
+.avatar{width:40px;height:40px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:600}
+.sun{font-size:22px;color:#334155}
+.greet{position:relative;padding:26px 4px 10px;overflow:hidden}
+.greet::before,.greet::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.greet::before{width:560px;height:560px;right:-120px;top:-330px;background:radial-gradient(circle at 35% 35%,rgba(147,197,253,.75),rgba(191,219,254,.28) 62%,transparent 72%)}
+.greet::after{width:380px;height:380px;right:170px;top:-250px;background:radial-gradient(circle at 40% 40%,rgba(196,181,253,.55),transparent 70%)}
+.greet h1{position:relative;font-size:clamp(34px,5vw,50px);letter-spacing:-.03em;margin:0;color:#0f1e46;font-weight:750}
+.greet h1 .spark{color:#facc15;font-size:.55em;vertical-align:top}
+.greet p{position:relative;color:#52627d;font-size:18px;margin:8px 0 0}
+.sec-title{display:flex;align-items:center;gap:8px;font-weight:700;color:#172554;margin:24px 0 14px;font-size:17px}
+.sec-title .bolt{color:#2563eb}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.qa{border:0;border-radius:20px;padding:20px;text-align:left;cursor:pointer;min-height:138px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;color:#172554}
+.qa:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,235,.14)}
+.qa .qa-ic{font-size:30px;margin-bottom:auto}
+.qa b{font-size:16.5px;line-height:1.35;max-width:150px}
+.qa .arrow{align-self:flex-end;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-weight:700;margin-top:-34px}
+.qa-0{background:#dbeafe}.qa-0 .arrow{color:#2563eb}
+.qa-1{background:#dcfce7}.qa-1 .arrow{color:#16a34a}
+.qa-2{background:#fef3c7}.qa-2 .arrow{color:#d97706}
+.qa-3{background:#ede9fe}.qa-3 .arrow{color:#7c3aed}
+.home-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.panel{background:rgba(255,255,255,.94);border:1px solid #e3ebfb;border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(30,64,175,.06)}
+.panel-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.panel-head h3{margin:0}
+.panel-head a{margin-left:auto;font-size:13.5px;text-decoration:none;font-weight:600}
+.today-wrap{display:flex;gap:16px;align-items:center}
+.today-wrap #routineList{flex:1}
+.cal{flex:0 0 92px;background:linear-gradient(160deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:16px;text-align:center;padding:12px 6px;transform:rotate(3deg);box-shadow:0 10px 20px rgba(37,99,235,.14)}
+.cal small{display:block;color:#2563eb;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cal b{font-size:34px;color:#172554}
+.ring-wrap{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:124px;height:124px;flex:0 0 124px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:750;color:#172554}
+.bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:999px;transition:width .4s}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid #dbeafe;background:#fff;color:#334155;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+.chip.active{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600}
+.kb-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kb-mini .card{border-radius:16px;padding:15px}
+.ai-panel{background:linear-gradient(140deg,#eff6ff,#eef2ff 60%,#f5f3ff)}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ai-chips button{border:1px solid #dbeafe;background:rgba(255,255,255,.85);border-radius:12px;padding:8px 12px;font-size:12.5px;cursor:pointer;color:#334155;text-align:left}
+.ai-row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dbeafe;border-radius:999px;padding:6px 6px 6px 18px}
+.ai-row input{border:0;box-shadow:none!important;padding:8px 0;flex:1}
+.ai-row button{width:42px;height:42px;border-radius:50%;border:0;background:#2563eb;color:#fff;font-size:18px;cursor:pointer;flex:0 0 42px}
+.lifecycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stage-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;margin-bottom:12px}
+@media(max-width:980px){.qa-grid{grid-template-columns:repeat(2,1fr)}.home-grid{grid-template-columns:1fr}.kb-mini{grid-template-columns:1fr}}
+@media(max-width:560px){.qa-grid{grid-template-columns:1fr 1fr}.qa{min-height:124px;padding:16px}.today-wrap{align-items:flex-start}.cal{display:none}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside>
-  <div class="logo"><div class="mark">T</div><div><b>My TAA Workspace</b><span>Your personal workspace for smarter technical advisory.</span></div></div>
+  <div class="logo"><div class="mark" aria-hidden="true"></div><div><b>My TAA<br>Workspace</b><span>Your personal workspace for smarter technical advisory.</span></div></div>
   <nav id="nav">
-    <button data-view="home" class="active">Home</button>
-    <button data-view="skills">Skills Library</button>
-    <button data-view="knowledge">Knowledge Base</button>
-    <button data-view="playbooks">Playbooks</button>
-    <button data-view="communication">Communication</button>
-    <button data-view="advisor">Technical Advisor</button>
-    <button data-view="settings">Settings &amp; Privacy</button>
+    <button data-view="home" class="active"><span class="ic">⌂</span>Home</button>
+    <button data-view="lifecycle"><span class="ic">◎</span>Customer Lifecycle</button>
+    <button data-view="communication"><span class="ic">✉</span>Communication</button>
+    <button data-view="advisor"><span class="ic">♡</span>Technical Advisor</button>
+    <button data-view="skills"><span class="ic">▦</span>Skills Library</button>
+    <button data-view="knowledge"><span class="ic">▤</span>Knowledge Base</button>
+    <button data-view="playbooks"><span class="ic">⚑</span>Playbooks</button>
+    <button data-view="settings"><span class="ic">⚙</span>Settings</button>
   </nav>
   <div class="side-note"><b style="color:#fff">Personal · Local · No login</b><br>Everything you write here is saved only in this browser, on this device. Nothing is uploaded, and no one else can see your workspace.</div>
 </aside>
 
 <main>
+<div class="topbar"><div class="topsearch"><input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search anything"></div><div class="spacer"></div><span class="sun" aria-hidden="true">☼</span><div class="avatar" title="Your workspace">T</div></div>
 <!-- HOME -->
 <section class="view active" id="view-home">
-  <div class="hero">
-    <h1>Think. Prepare. Communicate. Advise.</h1>
-    <p>A personal workspace for Technical Account Advisors — reusable Skills, your own Knowledge Base, and Playbooks that turn daily experience into a method you can use again.</p>
-    <div class="pills"><span class="pill">No login</span><span class="pill">Your data stays in your browser</span><span class="pill">EN · 日本語 · 中文</span><span class="pill">Free to use</span></div>
+  <div class="greet"><h1><span id="greeting">Good evening!</span> <span class="spark">✦</span></h1>
+  <p>Your TAA Workspace is ready.</p></div>
+
+  <div class="sec-title"><span class="bolt">⚡</span> Quick Actions</div>
+  <div class="qa-grid" id="quickActions"></div>
+
+  <div class="home-grid">
+    <div class="panel"><div class="panel-head"><span>▦</span><h3>My Today</h3><a href="#" onclick="go('playbooks');return false">View all →</a></div>
+      <p class="sub" id="routineDate" style="margin-bottom:6px;font-size:13.5px"></p>
+      <div class="today-wrap"><div id="routineList"></div>
+      <div class="cal"><small id="calMonth">Dec</small><b id="calDay">31</b></div></div></div>
+
+    <div class="panel"><div class="panel-head"><span>▥</span><h3>Skills Progress</h3><a href="#" onclick="go('skills');return false">View details →</a></div>
+      <div class="ring-wrap">
+        <div class="ring"><svg width="124" height="124"><circle cx="62" cy="62" r="52" fill="none" stroke="#dbeafe" stroke-width="11"/><circle id="progressRing" cx="62" cy="62" r="52" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="pct" id="progressPct">0%</div></div>
+        <div style="flex:1"><h3 id="progressText">Your Skills<br>Are on Track!</h3><div class="bar"><i id="progressBar" style="width:0%"></i></div>
+        <p id="stats" style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:0"></p>
+        <p style="color:#16a34a;font-size:13.5px;margin:8px 0 0">↗ Keep going! You're doing great.</p></div>
+      </div></div>
+
+    <div class="panel"><div class="panel-head"><span>▤</span><h3>Knowledge Base</h3><a href="#" onclick="go('knowledge');return false">View all →</a></div>
+      <input type="search" id="kbHomeSearch" placeholder="Search knowledge..." oninput="renderRecent()">
+      <div class="chips" id="kbChips"></div>
+      <div class="kb-mini" id="recentCards"></div></div>
+
+    <div class="panel ai-panel"><div class="panel-head"><span style="color:#2563eb">✦</span><h3>AI Assistant</h3><span class="badge" style="margin-left:auto">TAA Workspace</span></div>
+      <p style="color:var(--muted);margin:0;font-size:14px">Your TAA copilot for smarter work. Describe a de-identified scenario and get a structured worksheet to use with your AI assistant.</p>
+      <div class="ai-chips">
+        <button onclick="aiPreset('Prepare a customer onboarding plan')">Prepare a customer<br>onboarding plan</button>
+        <button onclick="aiPreset('Draft a professional customer email')">Draft a professional<br>customer email</button>
+        <button onclick="aiPreset('Check Go-Live readiness')">Check Go-Live<br>readiness</button>
+        <button onclick="go('skills')">More ideas⌄</button>
+      </div>
+      <div class="ai-row"><span style="color:#2563eb">✦</span><input type="text" id="aiInput" placeholder="Ask anything about your work..."><button onclick="aiAsk()" aria-label="Ask">➜</button></div>
+      <div id="aiWrap" style="display:none;margin-top:14px"><pre class="out" id="aiOut"></pre>
+      <div class="row"><button class="btn soft small" onclick="copyOut('aiOut')">Copy worksheet</button></div></div></div>
   </div>
-  <h2>Quick actions</h2><p class="sub">Start from a real work scenario. Use de-identified details only — never real customer names, case IDs or confidential information.</p>
-  <div class="grid" id="quickActions"></div>
-  <div style="height:22px"></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-    <div class="card"><h3>Daily routine</h3><p id="routineDate"></p><div id="routineList"></div></div>
-    <div class="card"><h3>Your workspace</h3><p id="stats"></p><div class="row"><button class="btn soft" onclick="go('knowledge')">Open Knowledge Base</button><button class="btn ghost" onclick="exportJSON()">Export backup</button></div>
-      <div class="notice ok">New here? Start with a Skill, then capture one thing you learned today as a Knowledge Card. Small, regular capture beats occasional big write-ups.</div></div>
+</section>
+
+<!-- LIFECYCLE -->
+<section class="view" id="view-lifecycle">
+  <h2>Customer Lifecycle</h2><p class="sub">Support the customer at every stage — prepare, communicate, advise, and capture what you learn. Use de-identified details only.</p>
+  <div class="lifecycle">
+    <div class="card"><div class="stage-num" style="background:#38bdf8">1</div><h3>Pre-Onboarding</h3><p>Understand the background, objectives and stakeholders before the first meeting.</p><button class="btn soft" onclick="go('skills');runSkill('onboarding')">Prepare brief</button></div>
+    <div class="card"><div class="stage-num" style="background:#2563eb">2</div><h3>Onboarding</h3><p>Kickoff, discovery questions, service introduction and an agreed action plan.</p><button class="btn soft" onclick="go('skills');runSkill('onboarding')">Run onboarding skill</button></div>
+    <div class="card"><div class="stage-num" style="background:#22c55e">3</div><h3>Go-Live</h3><p>Readiness on evidence: outstanding items, risks, owners and the first 30 days.</p><button class="btn soft" onclick="go('skills');runSkill('golive')">Check readiness</button></div>
+    <div class="card"><div class="stage-num" style="background:#f59e0b">4</div><h3>Ongoing Advisory</h3><p>Proactive recommendations, risk prevention and value-added activities.</p><button class="btn soft" onclick="go('advisor')">Analyze a scenario</button></div>
+    <div class="card"><div class="stage-num" style="background:#8b5cf6">5</div><h3>Business Review</h3><p>Outcomes, adoption, roadmap and next value opportunities. QBR skill coming later.</p><button class="btn soft" onclick="go('knowledge')">Review knowledge</button></div>
   </div>
-  <div style="height:22px"></div>
-  <h2>Recent knowledge</h2><p class="sub">Your latest cards. Seed cards are labelled Best Practice / Unverified — replace them with your own verified experience over time.</p>
-  <div class="grid" id="recentCards"></div>
 </section>
 
 <!-- SKILLS -->
@@ -261,18 +363,17 @@ function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
 
 /* Home */
-const QUICK=[["Prepare Onboarding","Customer brief, agenda and discovery questions.","skills","onboarding"],
- ["Check Go-Live Readiness","Evidence-based readiness, risks and owners.","skills","golive"],
- ["Draft Customer Email","EN / JP / ZH, enterprise-ready structure.","communication",""],
- ["Analyze Technical Scenario","Facts, assumptions, risks, next steps.","advisor",""],
- ["Capture Knowledge","Turn today's experience into a card.","knowledge","capture"]];
-$("quickActions").innerHTML=QUICK.map((q,i)=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p><button class="btn soft" onclick="quick(${i})">Start</button></div>`).join("");
-function quick(i){const q=QUICK[i];go(q[2]);if(q[3]==="capture")openCardForm();else if(q[3])runSkill(q[3]);}
+const QUICK=[["Customer<br>Onboarding","👥","skills","onboarding"],
+ ["Check<br>Go-Live Readiness","🚀","skills","golive"],
+ ["Draft<br>Customer Email","💬","communication",""],
+ ["Explore<br>Knowledge Base","📖","knowledge",""]];
+$("quickActions").innerHTML=QUICK.map((q,i)=>`<button class="qa qa-${i}" onclick="quick(${i})"><span class="qa-ic">${q[1]}</span><b>${q[0]}</b><span class="arrow">→</span></button>`).join("");
+function quick(i){const q=QUICK[i];go(q[2]);if(q[3])runSkill(q[3]);}
 function renderRoutine(){const today=new Date().toISOString().slice(0,10);
  if(state.routine.date!==today)state.routine={date:today,checks:{}};
  $("routineDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" — no backlog, no debt. Tick what you do today.";
  $("routineList").innerHTML=ROUTINE.map((r,i)=>`<label class="check ${state.routine.checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${state.routine.checks[i]?"checked":""} onchange="toggleRoutine(${i},this.checked)"><span>${r}</span></label>`).join("");}
-function toggleRoutine(i,v){state.routine.checks[i]=v;save();renderRoutine();}
+function toggleRoutine(i,v){state.routine.checks[i]=v;save();renderRoutine();updateProgress();}
 function renderStats(){$("stats").innerHTML=`<b>${state.cards.length}</b> Knowledge Cards · <b>${SKILLS.length}</b> Skills · <b>${PLAYBOOKS.length}</b> Playbooks<br>Stored locally in this browser only.`;renderRecent();}
 function cardHTML(c){const badge=c.source==="Official SOP"?"amber":(c.verified&&c.verified!=="Unverified"?"green":"grey");
  return`<div class="card"><div class="row"><span class="badge">${esc(c.category)}</span><span class="badge ${badge}">${esc(c.source)}</span></div>
@@ -353,7 +454,7 @@ function renderPlaybooks(){$("playbookGrid").innerHTML=PLAYBOOKS.map(p=>{const c
  ${p.steps.map((s,i)=>`<label class="check ${checks[i]?"done":""}" style="margin:0;font-weight:400"><input type="checkbox" ${checks[i]?"checked":""} onchange="toggleStep('${p.id}',${i},this.checked)"><span>${i+1}. ${s}</span></label>`).join("")}
  <div class="notice"><b>Common mistakes:</b> ${p.mistakes}</div>
  <button class="btn ghost small" onclick="resetPlaybook('${p.id}')">Reset for next run</button></div>`;}).join("");}
-function toggleStep(id,i,v){state.playbooks[id]=state.playbooks[id]||{};state.playbooks[id][i]=v;save();renderPlaybooks();}
+function toggleStep(id,i,v){state.playbooks[id]=state.playbooks[id]||{};state.playbooks[id][i]=v;save();renderPlaybooks();updateProgress();}
 function resetPlaybook(id){state.playbooks[id]={};save();renderPlaybooks();toast("Playbook reset");}
 
 /* Communication */
@@ -408,8 +509,39 @@ function clearAll(){if(!confirm("Clear all your cards, routine and playbook prog
 function copyOut(id){const el=$(id);if(!el||!el.textContent)return toast("Generate something first");
  navigator.clipboard.writeText(el.textContent).then(()=>toast("Copied")).catch(()=>toast("Copy failed — select the text manually"));}
 
+
+function updateProgress(){const routineDone=Object.values(state.routine.checks||{}).filter(Boolean).length;
+ const routinePct=ROUTINE.length?routineDone/ROUTINE.length:0;
+ let steps=0,done=0;PLAYBOOKS.forEach(p=>{steps+=p.steps.length;done+=Object.values(state.playbooks[p.id]||{}).filter(Boolean).length;});
+ const playPct=steps?done/steps:0;const cardPct=Math.min(state.cards.length/10,1);
+ const pct=Math.round((routinePct*.4+playPct*.4+cardPct*.2)*100);
+ const ring=$("progressRing");if(ring)ring.style.strokeDashoffset=String(326.7*(1-pct/100));
+ if($("progressPct"))$("progressPct").textContent=pct+"%";
+ if($("progressBar"))$("progressBar").style.width=pct+"%";
+ if($("progressText"))$("progressText").innerHTML=pct>=70?"Your Skills<br>Are on Track!":pct>=35?"Building Your<br>TAA Method":"Start Small,<br>Capture Daily";}
+function initHome(){const now=new Date(),hour=now.getHours();
+ $("greeting").textContent=hour<12?"Good morning!":hour<18?"Good afternoon!":"Good evening!";
+ $("calMonth").textContent=now.toLocaleDateString("en-US",{month:"short"});
+ $("calDay").textContent=now.getDate();renderKbChips();updateProgress();
+ $("globalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.target.value.trim();
+   go("knowledge");$("kSearch").value=q;renderCards();});
+ $("aiInput").addEventListener("keydown",e=>{if(e.key==="Enter")aiAsk();});}
+function aiPreset(text){$("aiInput").value=text;aiAsk();}
+function aiAsk(){const q=$("aiInput").value.trim();if(!q)return toast("Describe your scenario first");
+ const lower=q.toLowerCase();let skill=SKILLS[0];
+ if(/go.?live|readiness|ready/.test(lower))skill=SKILLS[1];
+ else if(/email|message|write|draft|reply|communicat/.test(lower))skill=SKILLS[2];
+ const rel=relevantCards(q+" "+skill.name);
+ $("aiOut").textContent=["# "+skill.name+" — worksheet","","Scenario: "+q,"",
+  "## Produce these outputs, in order",...skill.outputs.map((o,i)=>(i+1)+". "+o),"",
+  "## Rules","- Separate Facts / Assumptions / Missing Information.",
+  "- Never invent official SOP, customer facts or commitments.","- "+skill.guard,"",
+  "## Relevant knowledge from my base",
+  ...(rel.length?rel.map(c=>"- ["+c.source+" · "+c.verified+"] "+c.title+": "+c.content):["- No matching cards yet — capture one afterward."]),"",
+  "Tip: open Skills Library > "+skill.name+" to fill in the full scenario form."].join("\n");
+ $("aiWrap").style.display="block";}
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
-renderAll();
+renderAll();initHome();
 </script>
 </body>
 </html>
