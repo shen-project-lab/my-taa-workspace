@@ -188,7 +188,7 @@ nav button.active .ic{color:#2563eb}
 </aside>
 
 <main>
-<div class="topbar"><div class="topsearch"><input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search anything"></div><div class="spacer"></div><span class="sun" aria-hidden="true">☼</span><div class="avatar" title="Your workspace">T</div></div>
+<div class="topbar"><div class="topsearch"><input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Search anything"></div><button id="langToggle" class="btn soft small" onclick="toggleLang()" title="Switch language / 言語切替">日本語</button><div class="spacer"></div><span class="sun" aria-hidden="true">☼</span><div class="avatar" title="Your workspace">T</div></div>
 <!-- HOME -->
 <section class="view active" id="view-home">
   <div class="greet"><h1><span id="greeting">Good evening!</span> <span class="spark">✦</span></h1>
@@ -627,7 +627,7 @@ function importJSON(input){const file=input.files[0];if(!file)return;const r=new
   save();renderCards();renderPlaybooks();renderTemplates();toast(added+" card(s) imported");}catch(e){toast("Import failed — not a valid workspace JSON");}};
  r.readAsText(file);input.value="";}
 function clearAll(){if(!confirm("Clear all your cards, routine and playbook progress from this browser? Export a backup first if you need one."))return;
- localStorage.removeItem(KEY);state=load();save();renderAll();toast("Workspace reset to seed cards");}
+ localStorage.removeItem(KEY);state=load();save();renderAll();applyLang();toast("Workspace reset to seed cards");}
 function copyOut(id){const el=$(id);if(!el||!el.textContent)return toast("Generate something first");
  navigator.clipboard.writeText(el.textContent).then(()=>toast("Copied")).catch(()=>toast("Copy failed — select the text manually"));}
 
@@ -1003,6 +1003,61 @@ startGuided=function(task,preset,context){ensureGrowth();if(!state.practiced.inc
 const _saveCard=saveCard;
 saveCard=function(){const before=state.cards.length;_saveCard();
  if(state.cards.length>before)logActivity("capture","Captured knowledge: "+state.cards[state.cards.length-1].title);};
+
+/* ===== Language toggle EN / 日本語 ===== */
+const I18N_JA={
+"Home":"ホーム","Playbooks":"プレイブック","Knowledge":"ナレッジ","AI Assistant":"AIアシスタント","My Growth":"マイグロース",
+"Customer Lifecycle":"顧客ライフサイクル","Skills Library":"スキルライブラリ","Settings":"設定","Communication":"コミュニケーション","Technical Advisor":"テクニカルアドバイザー",
+"Search anything...":"何でも検索...","What would you like to do?":"何をしましょうか？","Choose a task to get started.":"タスクを選んで始めましょう。",
+"Onboard a customer":"顧客オンボーディング","Prepare for Go-Live":"Go-Live準備","Write a customer email":"顧客メール作成","Analyze a scenario":"シナリオ分析",
+"Or just ask AI":"AIに直接聞く","Describe what you need in your own words…":"必要なことを自由に入力してください…",
+"My Today":"今日のタスク","Skills Progress":"スキル進捗","Knowledge Base":"ナレッジベース","Your TAA Workspace is ready.":"TAAワークスペースの準備ができました。",
+"Good morning!":"おはようございます！","Good afternoon!":"こんにちは！","Good evening!":"こんばんは！",
+"Search my knowledge":"ナレッジを検索","Run a Playbook":"プレイブックを実行","Capture experience":"経験を記録",
+"Ask Assistant":"アシスタントに聞く","What do you need?":"何が必要ですか？",
+"Generate · Retrieve · Organize · Improve. Describe what you need — the Assistant finds your Situation Cards, calls the right Playbook, uses its template and drafts for your review. It never sends anything for you.":
+"生成・検索・整理・改善。必要なことを入力すると、シチュエーションカードを探し、適切なプレイブックを呼び出し、テンプレートで下書きを作成します。自動送信はしません。",
+"Not just what you did — what you learned, what you can now do independently, and what to improve next. Scores combine your self-assessment with real evidence, never AI opinion alone.":
+"やったことだけでなく、学んだこと・一人でできるようになったこと・次に伸ばすことを記録します。スコアは自己評価と実績の組み合わせで、AIの主観だけでは決まりません。",
+"Skill Development":"スキル開発","My Milestones":"マイルストーン","Progress Timeline":"進捗タイムライン","Growth Review":"成長レビュー",
+"Generate my review":"レビューを生成","Add":"追加","Add a milestone...":"マイルストーンを追加...",
+"Knowledge Cards":"ナレッジカード","Templates Created":"作成したテンプレート","Skills Practiced":"練習したスキル",
+"+ Create Playbook":"＋ プレイブック作成","+ New Card":"＋ 新規カード","Create Playbook":"プレイブック作成","Edit Playbook":"プレイブック編集",
+"Checklist":"チェックリスト","Templates":"テンプレート","Drafts":"下書き","Tips & Lessons Learned":"Tips・教訓",
+"Generate draft":"下書きを生成","Copy draft":"下書きをコピー","Reset for next run":"次回用にリセット",
+"Copy & customise":"コピーしてカスタマイズ","Edit":"編集","Delete":"削除","Save":"保存","Cancel":"キャンセル","Close":"閉じる",
+"Search title, content, tags...":"タイトル・内容・タグを検索...","All categories":"全カテゴリ","All source types":"全ソース","All tags":"全タグ",
+"Recommended Approach":"推奨アプローチ","Key Considerations":"注意点","Example":"例","Related Playbook":"関連プレイブック",
+"Title":"タイトル","Category":"カテゴリ","Source type":"ソース種別","Verification":"検証状態","Situation":"シチュエーション",
+"Content":"内容","Tags":"タグ","Quick capture":"クイックキャプチャ","Structure into draft":"下書きに整理",
+"Paste rough notes here, then structure them into a draft card for your review.":
+"メモを貼り付けて、確認用の下書きカードに整理しましょう。",
+"Relevant Situation Cards":"関連シチュエーションカード","Draft for your review":"確認用下書き","Open checklist":"チェックリストを開く",
+"Confirm and edit before sending — the Assistant never sends for you.":"送信前に確認・編集してください。自動送信はしません。",
+"Capture what you learn":"学んだことを記録","Copy review":"レビューをコピー","Save as Knowledge Card":"ナレッジカードとして保存",
+"Workflows":"ワークフロー","Standard Onboarding":"標準オンボーディング","Fast-track Go-Live":"高速Go-Live",
+"Japanese Customer Email":"日本語の顧客メール","Technical Deep Dive":"技術ディープダイブ",
+"Settings & Privacy":"設定とプライバシー","Export backup (JSON)":"バックアップをエクスポート（JSON）",
+"Export Markdown":"Markdownをエクスポート","Import backup":"バックアップをインポート","Clear all my data":"全データを削除",
+"Not in V1":"V1対象外","Unverified":"未検証","Verified":"検証済み","Best Practice":"ベストプラクティス",
+"Personal SOP":"個人SOP","Official SOP":"公式SOP","AI Suggestions":"AI提案","AI Suggestion":"AI提案","Personal Experience":"個人の経験",
+"Customer Communication":"顧客コミュニケーション","Technical Advisory":"テクニカルアドバイザリー","Customer Onboarding":"顧客オンボーディング",
+"Proactive Engagement":"プロアクティブ対応","Internal Collaboration":"社内連携","Self-assessment":"自己評価",
+"Your personal workspace for smarter technical advisory.":"より賢いテクニカルアドバイザリーのための個人ワークスペース。",
+"Think. Prepare. Communicate. Advise.":"考え、準備し、伝え、助言する。"
+};
+const I18N_EN={};Object.entries(I18N_JA).forEach(([en,ja])=>{if(!(ja in I18N_EN))I18N_EN[ja]=en;});
+let uiLang=localStorage.getItem("taa-lang")||"en";
+function applyLang(){const dict=uiLang==="ja"?I18N_JA:I18N_EN;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue.trim();if(t&&dict[t])n.nodeValue=n.nodeValue.replace(t,dict[t]);});
+ document.querySelectorAll("[placeholder]").forEach(el=>{const t=el.placeholder.trim();if(dict[t])el.placeholder=dict[t];});
+ document.documentElement.lang=uiLang==="ja"?"ja":"en";
+ const b=document.getElementById("langToggle");if(b)b.textContent=uiLang==="ja"?"English":"日本語";}
+function toggleLang(){uiLang=uiLang==="ja"?"en":"ja";localStorage.setItem("taa-lang",uiLang);applyLang();
+ toast(uiLang==="ja"?"日本語に切り替えました":"Switched to English");}
+document.addEventListener("click",()=>{if(uiLang==="ja")setTimeout(applyLang,60);});
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();renderGrowth();}
 renderAll();renderTemplates();initHome();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
