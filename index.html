@@ -1409,13 +1409,22 @@ const I18N_PARTIAL=[
 ["One thing I'd like to clarify","確認したいことが1つあります"],["Based on your cards:","あなたのカードに基づく："]
 ];
 const _applyLangBase=applyLang;
-applyLang=function(){_applyLangBase();
+let _i18nBusy=false;
+applyLang=function(){if(_i18nBusy)return;_i18nBusy=true;try{_applyLangBase();
  if(uiLang!=="ja")return;
+ const pairs=Object.entries(I18N_JA).filter(([en])=>en.length>2).sort((a,b)=>b[0].length-a[0].length).concat(I18N_PARTIAL);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];
- while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{let v=n.nodeValue;let changed=false;
-  I18N_PARTIAL.forEach(([en,ja])=>{if(v.includes(en)){v=v.split(en).join(ja);changed=true;}});
-  if(changed)n.nodeValue=v;});};
+ while(walker.nextNode()){const n=walker.currentNode;
+  if(n.parentElement&&/SCRIPT|STYLE|TEXTAREA/.test(n.parentElement.tagName))continue;nodes.push(n);}
+ nodes.forEach(n=>{let v=n.nodeValue;if(!/[A-Za-z]{3}/.test(v))return;let changed=false;
+  pairs.forEach(([en,ja])=>{if(v.includes(en)){v=v.split(en).join(ja);changed=true;}});
+  if(changed)n.nodeValue=v;});
+ document.querySelectorAll("[placeholder]").forEach(el=>{let v=el.placeholder;
+  pairs.forEach(([en,ja])=>{if(v.includes(en))v=v.split(en).join(ja);});el.placeholder=v;});
+}finally{_i18nBusy=false;}};
+let _i18nTimer=null;
+new MutationObserver(()=>{if(uiLang!=="ja"||_i18nBusy)return;clearTimeout(_i18nTimer);
+ _i18nTimer=setTimeout(applyLang,120);}).observe(document.body,{childList:true,subtree:true});
 
 /* Background colour picker */
 const BG_PRESETS=[["Sakura pink","#fdf2f8"],["Sky blue","#e0f2fe"],["Mint","#dcfce7"],["Lavender","#ede9fe"],
