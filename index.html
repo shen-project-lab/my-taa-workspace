@@ -148,6 +148,26 @@ nav button.active .ic{color:#2563eb}
 @media(max-width:980px){.qa-grid{grid-template-columns:repeat(2,1fr)}.home-grid{grid-template-columns:1fr}.kb-mini{grid-template-columns:1fr}}
 @media(max-width:760px){.greet::before{right:-320px}.greet::after{display:none}}
 @media(max-width:560px){.qa-grid{grid-template-columns:1fr 1fr}.qa{min-height:124px;padding:16px}.today-wrap{align-items:flex-start}.cal{display:none}}
+
+/* AI-first guided interaction */
+.ask-row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dbeafe;border-radius:999px;padding:6px 6px 6px 20px;margin-top:16px;box-shadow:0 8px 24px rgba(30,64,175,.07)}
+.ask-row input{border:0;box-shadow:none!important;flex:1;padding:10px 0}
+.ask-row button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer}
+.template-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.template-row span{font-size:13px;color:var(--muted);font-weight:600}
+.template-row button{border:1px solid #dbeafe;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:#1d4ed8}
+.template-row button:hover{background:#eff6ff}
+.guided{margin-top:18px;background:rgba(255,255,255,.97);border:1px solid #bfdbfe;border-radius:24px;padding:24px;box-shadow:0 16px 36px rgba(30,64,175,.10)}
+.understood{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.understood span{background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.stepbar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:14px 0 20px}
+.stepbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:999px;transition:width .3s}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.opt{border:1.5px solid #dbeafe;background:#fff;border-radius:16px;padding:16px;text-align:left;cursor:pointer;font-size:15px;color:#172554;transition:all .15s}
+.opt:hover{border-color:#2563eb;background:#eff6ff;transform:translateY(-1px)}
+.opt.selected{border-color:#2563eb;background:#dbeafe;font-weight:650}
+.refine{border-top:1px solid #e3ebfb;margin-top:18px;padding-top:16px}
+.refine h4{margin:14px 0 8px;font-size:13.5px;color:#334155}
 </style>
 </head>
 <body>
@@ -174,8 +194,13 @@ nav button.active .ic{color:#2563eb}
   <div class="greet"><h1><span id="greeting">Good evening!</span> <span class="spark">✦</span></h1>
   <p>Your TAA Workspace is ready.</p></div>
 
-  <div class="sec-title"><span class="bolt">⚡</span> Quick Actions</div>
+  <div class="sec-title"><span class="bolt">⚡</span> What would you like to do?</div><p class="sub" style="margin:-6px 0 14px">Choose a task to get started — the right Skill is matched for you behind the scenes.</p>
   <div class="qa-grid" id="quickActions"></div>
+
+  
+  <div class="ask-row"><span style="color:#2563eb">✦</span><input type="text" id="askInput" placeholder="Or just ask AI — e.g. I have a customer kickoff next week..."><button onclick="askAI()">Start</button></div>
+  <div class="template-row" id="templateRow"><span>Workflows:</span></div>
+  <div class="guided" id="guidedPanel" style="display:none"></div>
 
   <div class="home-grid">
     <div class="panel"><div class="panel-head"><span>▦</span><h3>My Today</h3><a href="#" onclick="go('playbooks');return false">View all →</a></div>
@@ -364,11 +389,11 @@ function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
 
 /* Home */
-const QUICK=[["Customer<br>Onboarding","👥","skills","onboarding"],
- ["Check<br>Go-Live Readiness","🚀","skills","golive"],
- ["Draft<br>Customer Email","💬","communication",""],
- ["Explore<br>Knowledge Base","📖","knowledge",""]];
-$("quickActions").innerHTML=QUICK.map((q,i)=>`<button class="qa qa-${i}" onclick="quick(${i})"><span class="qa-ic">${q[1]}</span><b>${q[0]}</b><span class="arrow">→</span></button>`).join("");
+const QUICK=[["Onboard a<br>customer","👥","onboard"],
+ ["Prepare for<br>Go-Live","🚀","golive"],
+ ["Write a<br>customer email","💬","email"],
+ ["Analyze a<br>scenario","🔍","analyze"]];
+$("quickActions").innerHTML=QUICK.map((q,i)=>`<button class="qa qa-${i}" onclick="startGuided(QUICK[${i}][2])"><span class="qa-ic">${q[1]}</span><b>${q[0]}</b><span class="arrow">→</span></button>`).join("");
 function quick(i){const q=QUICK[i];go(q[2]);if(q[3])runSkill(q[3]);}
 function renderRoutine(){const today=new Date().toISOString().slice(0,10);
  if(state.routine.date!==today)state.routine={date:today,checks:{}};
@@ -541,8 +566,152 @@ function aiAsk(){const q=$("aiInput").value.trim();if(!q)return toast("Describe 
   ...(rel.length?rel.map(c=>"- ["+c.source+" · "+c.verified+"] "+c.title+": "+c.content):["- No matching cards yet — capture one afterward."]),"",
   "Tip: open Skills Library > "+skill.name+" to fill in the full scenario form."].join("\n");
  $("aiWrap").style.display="block";}
+
+/* ===== AI-first guided interaction ===== */
+const FLOWS={
+ onboard:{title:"Onboard a customer",stage:"Onboarding",skill:"Customer Onboarding",task:"Kickoff preparation",
+  questions:[
+   {id:"stage",q:"What stage is your customer currently at?",hint:"Select the closest option.",options:["New customer","Existing customer, new engagement","Service transition","Not sure"]},
+   {id:"service",q:"What type of service is involved?",options:["Technical Account Advisory","Technical Support","Cloud Consulting","Other / Not sure"]},
+   {id:"preparing",q:"What are you preparing for?",options:["Kickoff meeting","Discovery session","Internal preparation","Full onboarding plan"]},
+   {id:"objective",q:"What is the main objective?",options:["Introduce TAA services","Understand customer requirements","Align expectations and responsibilities","All of the above"]},
+   {id:"language",q:"Which language will you use with the customer?",options:["English","Japanese","Chinese","Mixed"],when:["preparing",["Kickoff meeting","Discovery session"]]}]},
+ golive:{title:"Prepare for Go-Live",stage:"Go-Live",skill:"Go-Live Readiness",task:"Readiness check",
+  questions:[
+   {id:"completion",q:"How complete is onboarding?",options:["Almost complete","Mostly complete, some items open","Early — many items open","Not sure"]},
+   {id:"contacts",q:"Are technical and business contacts confirmed?",options:["Both confirmed","Only technical","Only business","Neither / Not sure"]},
+   {id:"escalation",q:"Is the escalation path understood by both sides?",options:["Yes, tested","Explained, not tested","Not yet","Not sure"]},
+   {id:"outstanding",q:"What is the biggest outstanding area?",options:["Access / environment","Process / expectations","Stakeholders","Nothing major"]}]},
+ email:{title:"Write a customer email",stage:"Ongoing Advisory",skill:"Customer Communication",task:"Draft or improve a message",
+  questions:[
+   {id:"purpose",q:"What is this message for?",options:["Follow-up after a meeting","Status update","Delay / risk notice","Request / confirmation"]},
+   {id:"audience",q:"Who will read it?",options:["Technical contact","Business stakeholder","Executive","Internal team"]},
+   {id:"language",q:"Which language?",options:["English","Japanese","Chinese"]},
+   {id:"tone",q:"Which tone fits best?",options:["Professional","Friendly","Executive","Concise"]}]},
+ analyze:{title:"Analyze a scenario",stage:"Ongoing Advisory",skill:"Technical Advisor",task:"Get technical advice",
+  questions:[
+   {id:"type",q:"What kind of scenario is it?",options:["Technical issue","Architecture / migration","Risk / escalation","Proactive improvement"]},
+   {id:"urgency",q:"How urgent is it?",options:["Urgent — customer impacted","This week","Planning ahead","Exploring options"]},
+   {id:"known",q:"How much do you know so far?",options:["Facts confirmed","Some facts, some assumptions","Mostly assumptions","Just starting"]},
+   {id:"output",q:"What do you need most?",options:["Recommended approach","Questions to ask","Customer-facing explanation","Risk assessment"]}]}
+};
+const TEMPLATES=[
+ {name:"Standard Onboarding",task:"onboard",answers:{stage:"New customer",service:"Technical Account Advisory",preparing:"Kickoff meeting"}},
+ {name:"Fast-track Go-Live",task:"golive",answers:{completion:"Almost complete",escalation:"Explained, not tested"}},
+ {name:"Japanese Customer Email",task:"email",answers:{language:"Japanese",tone:"Professional"}},
+ {name:"Technical Deep Dive",task:"analyze",answers:{type:"Architecture / migration",output:"Recommended approach"}}
+];
+let guided=null;
+function ensurePrefs(){state.prefs=state.prefs||{};state.templates=state.templates||[];}
+function renderTemplates(){ensurePrefs();
+ $("templateRow").innerHTML="<span>Workflows:</span>"+TEMPLATES.map((t,i)=>`<button onclick="applyTemplate(${i})">${t.name}</button>`).join("")
+ +state.templates.map((t,i)=>`<button onclick="applySavedTemplate(${i})">★ ${esc(t.name)}</button>`).join("")
+ +(state.prefs.tone?`<span style="font-weight:400">Remembered: ${esc(state.prefs.tone)} · ${esc(state.prefs.length||"Balanced")}${state.prefs.language?" · "+esc(state.prefs.language):""}</span>`:"");}
+function applyTemplate(i){const t=TEMPLATES[i];startGuided(t.task,{...t.answers},"Template: "+t.name);}
+function applySavedTemplate(i){const t=state.templates[i];startGuided(t.task,{...t.answers},"Your template: "+t.name);}
+function visibleQuestions(){return FLOWS[guided.task].questions.filter(q=>!q.when||q.when[1].includes(guided.answers[q.when[0]]));}
+function startGuided(task,preset,context){ensurePrefs();
+ guided={task,answers:{...(preset||{})},context:context||"",step:0,refine:{tone:state.prefs.tone||"Professional",length:state.prefs.length||"Balanced",improve:[]},result:""};
+ const qs=visibleQuestions();guided.step=qs.findIndex(q=>!(q.id in guided.answers));if(guided.step<0)guided.step=qs.length;
+ go("home");renderGuided();$("guidedPanel").scrollIntoView({behavior:"smooth"});}
+function detectTask(text){const t=text.toLowerCase();
+ if(/go.?live|readiness|ready to launch/.test(t))return"golive";
+ if(/email|message|reply|write to|draft/.test(t))return"email";
+ if(/analy|scenario|risk|architecture|migration|issue|problem|advice/.test(t))return"analyze";
+ return"onboard";}
+function askAI(){const v=$("askInput").value.trim();if(!v)return toast("Tell me what you need to do");
+ startGuided(detectTask(v),{},v);}
+function aiPreset(text){startGuided(detectTask(text),{},text);}
+function aiAsk(){const v=$("aiInput").value.trim();if(!v)return toast("Describe your scenario first");
+ startGuided(detectTask(v),{},v);}
+function guidedHead(){const f=FLOWS[guided.task];
+ return `<div class="row"><h3 style="font-size:20px">${f.title}</h3><div class="spacer"></div><button class="btn ghost small" onclick="closeGuided()">Close</button></div>
+ <div class="understood"><span>Lifecycle: ${f.stage}</span><span>Skill matched: ${f.skill}</span><span>Task: ${f.task}</span></div>
+ ${guided.context?`<p style="color:var(--muted);font-size:14px;margin:6px 0 0">“${esc(guided.context)}”</p>`:""}`;}
+function closeGuided(){$("guidedPanel").style.display="none";guided=null;}
+function renderGuided(){const panel=$("guidedPanel");panel.style.display="block";const qs=visibleQuestions();
+ if(guided.step>=qs.length)return renderGuidedResult();
+ const q=qs[guided.step];
+ panel.innerHTML=guidedHead()+`<div class="stepbar"><i style="width:${Math.round(guided.step/qs.length*100)}%"></i></div>
+ <p style="color:var(--muted);font-size:13px;margin:0">Step ${guided.step+1} of ${qs.length} · one question at a time, skip anything you are unsure about</p>
+ <h3 style="font-size:19px;margin-top:10px">${q.q}</h3>${q.hint?`<p style="color:var(--muted);margin:0">${q.hint}</p>`:""}
+ <div class="opt-grid">${q.options.map(o=>`<button class="opt ${guided.answers[q.id]===o?"selected":""}" onclick="answerGuided('${q.id}',this.textContent)">${o}</button>`).join("")}</div>
+ <div class="row">${guided.step>0?`<button class="btn ghost" onclick="guided.step--;renderGuided()">← Back</button>`:""}
+ <button class="btn ghost" onclick="answerGuided('${q.id}','Not sure')">Skip / Not sure</button>
+ <div class="spacer"></div><button class="btn soft" onclick="guided.step=visibleQuestions().length;renderGuided()">Generate now →</button></div>`;}
+function answerGuided(id,value){guided.answers[id]=value;const qs=visibleQuestions();
+ guided.step++;while(guided.step<qs.length&&qs[guided.step].id in guided.answers)guided.step++;
+ renderGuided();}
+function smartFollowup(){const qs=visibleQuestions();
+ const gap=qs.find(q=>!guided.answers[q.id]||/not sure/i.test(guided.answers[q.id]));
+ return gap||null;}
+function buildResult(){const f=FLOWS[guided.task],a=guided.answers,r=guided.refine;
+ const val=id=>a[id]&&!/not sure/i.test(a[id])?a[id]:"[to confirm]";
+ const rel=relevantCards(f.title+" "+Object.values(a).join(" "));
+ let sections=[];
+ if(guided.task==="onboard")sections=[
+  ["Customer Brief",`Stage: ${val("stage")} · Service: ${val("service")} · Preparing for: ${val("preparing")}`],
+  ["Meeting Agenda","1. Introductions and roles\n2. Customer objectives and success criteria\n3. TAA service introduction and engagement model\n4. Technical environment and priorities\n5. Stakeholders, channels and escalation path\n6. Next steps with owners"],
+  ["Discovery Questions","- What outcome matters most in the first 90 days?\n- Who are the technical and business contacts?\n- What risks or deadlines should we plan around?\n- How do you prefer to communicate and escalate?"],
+  ["Action Plan","- Confirm contacts and channels\n- Share agenda before the meeting\n- Document decisions the same day\n- Send follow-up email with owners and next steps"]];
+ else if(guided.task==="golive"){const blockers=[];
+  if(!/both/i.test(a.contacts||""))blockers.push("Contacts not fully confirmed");
+  if(!/tested/i.test(a.escalation||"")||/not tested/i.test(a.escalation||""))blockers.push("Escalation path not tested");
+  if(/early|many/i.test(a.completion||""))blockers.push("Onboarding still has many open items");
+  sections=[["Readiness Assessment",`Completion: ${val("completion")} · Contacts: ${val("contacts")} · Escalation: ${val("escalation")}\nVerdict: ${blockers.length?"Ready with outstanding items — not yet fully ready":"Ready based on the evidence provided"}`],
+  ["Outstanding Items / Risks",blockers.length?blockers.map(b=>"- "+b).join("\n"):"- No blockers flagged; still verify against your official process"],
+  ["Owner / Action Plan",`- Biggest outstanding area: ${val("outstanding")}\n- Assign an owner to every open item\n- Confirm the official approval path before announcing Go-Live`],
+  ["First 30 Days Plan","Week 1: check-in and open-item burn-down\nWeek 2: early value / quick win\nWeek 4: review outcomes and next opportunities"]];}
+ else if(guided.task==="email"){const lang=a.language||"English";
+  const body=lang==="Japanese"?"件名：ご連絡\n\nお世話になっております。\n\n[確認済みの事実をここに]\n\n次のステップ：[担当者と期限 — 確認後に記入]\n\nよろしくお願いいたします。"
+   :lang==="Chinese"?"主题：同步事项\n\n您好，\n\n[已确认的事实写在这里]\n\n下一步：[负责人和时间 — 确认后填写]\n\n谢谢。"
+   :"Subject: Update\n\nHello,\n\n[Confirmed facts go here]\n\nNext step: [owner + timing — fill in once confirmed]\n\nBest regards";
+  sections=[["Draft ("+lang+" · "+val("tone")+")",body],
+  ["Before sending","- Purpose: "+val("purpose")+"\n- Audience: "+val("audience")+"\n- Check every promise, name and date; never send [to confirm] placeholders"]];}
+ else sections=[
+  ["Situation Analysis",`Type: ${val("type")} · Urgency: ${val("urgency")} · Knowledge level: ${val("known")}`],
+  ["Known Facts / Assumptions / Missing","Known: [confirmed facts only]\nAssumptions: [label them, do not treat as facts]\nMissing: [what to ask next]"],
+  ["Recommended Approach","1. Confirm impact and facts\n2. Identify risks and dependencies\n3. Propose options with trade-offs\n4. Agree owner and next step"],
+  ["Customer-facing Explanation","Plain language, honest about uncertainty, no unconfirmed commitments."]];
+ if(r.length==="Shorter")sections=sections.slice(0,2);
+ if(r.length==="Detailed")sections.push(["Checklist","- [ ] Facts confirmed\n- [ ] Risks reviewed\n- [ ] Owner assigned\n- [ ] Follow-up scheduled\n- [ ] Knowledge Card captured"]);
+ if(r.improve.includes("Clearer next steps"))sections.push(["Next Steps (explicit)","Owner: [name/role]\nAction: [one clear action]\nBy when: [confirmed timing only]"]);
+ if(r.improve.includes("More enterprise-ready"))sections.push(["Enterprise-ready check","Purpose first · facts separated from assumptions · impact stated · owner and next step explicit · no unconfirmed promises"]);
+ if(r.improve.includes("More customer-focused"))sections.push(["Customer lens","Lead with the customer's outcome, not internal process. Name the benefit and the decision you need from them."]);
+ if(r.improve.includes("Less formal"))sections.push(["Tone note","Warm and direct: shorter sentences, plain words, one friendly line — still professional."]);
+ const head=`# ${f.title} — ${f.task}\nTone: ${r.tone} · Length: ${r.length}${guided.context?"\nContext: "+guided.context:""}`;
+ const knowledge=rel.length?"\n\n## From your Knowledge Base\n"+rel.map(c=>`- [${c.source} · ${c.verified}] ${c.title}: ${c.content}`).join("\n"):"";
+ return head+"\n\n"+sections.map(s=>"## "+s[0]+"\n"+s[1]).join("\n\n")+knowledge;}
+function renderGuidedResult(){const gap=smartFollowup();guided.result=buildResult();
+ const r=guided.refine;
+ const chip=(group,value)=>`<button class="chip ${r[group]===value||(Array.isArray(r[group])&&r[group].includes(value))?"active":""}" onclick="setRefine('${group}','${value}')">${value}</button>`;
+ $("guidedPanel").innerHTML=guidedHead()+`<div class="stepbar"><i style="width:100%"></i></div>
+ <div class="row"><span class="badge green">Draft ready</span><span style="color:var(--muted);font-size:13.5px">Generated from your choices — refine below without starting over.</span></div>
+ ${gap?`<div class="notice"><b>One thing I'd like to clarify:</b> ${gap.q}<div class="chips">${gap.options.map(o=>`<button class="chip" onclick="answerGuided('${gap.id}',this.textContent);guided.step=visibleQuestions().length;renderGuided()">${o}</button>`).join("")}</div></div>`:""}
+ <pre class="out" id="guidedOut" style="margin-top:14px">${esc(guided.result)}</pre>
+ <div class="refine"><h3>Refine your result</h3><p style="color:var(--muted);font-size:13.5px;margin:0">Adjust the draft without starting over. Your choices are remembered for next time.</p>
+ <h4>Tone</h4><div class="chips">${["Professional","Friendly","Executive","Concise"].map(v=>chip("tone",v)).join("")}</div>
+ <h4>Length</h4><div class="chips">${["Balanced","Shorter","Detailed"].map(v=>chip("length",v)).join("")}</div>
+ <h4>What should be improved?</h4><div class="chips">${["More enterprise-ready","Clearer next steps","Less formal","More customer-focused"].map(v=>chip("improve",v)).join("")}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="applyRefine()">Apply changes</button>
+ <button class="btn ghost" onclick="copyOut('guidedOut')">Copy result</button>
+ <button class="btn soft" onclick="saveGuidedCard()">Save to Knowledge Base</button>
+ <button class="btn ghost" onclick="saveGuidedTemplate()">Save as my template</button>
+ <button class="btn ghost" onclick="guided.step=0;renderGuided()">↺ Adjust answers</button></div></div>`;}
+function setRefine(group,value){if(group==="improve"){const i=guided.refine.improve.indexOf(value);
+  if(i>=0)guided.refine.improve.splice(i,1);else guided.refine.improve.push(value);}
+ else guided.refine[group]=value;renderGuidedResult();}
+function applyRefine(){ensurePrefs();state.prefs.tone=guided.refine.tone;state.prefs.length=guided.refine.length;
+ if(guided.answers.language)state.prefs.language=guided.answers.language;
+ save();renderTemplates();renderGuidedResult();toast("Refined — preferences remembered");}
+function saveGuidedCard(){const f=FLOWS[guided.task];
+ state.cards.push({id:"kc"+Date.now(),title:f.title+" — "+f.task,category:guided.task==="email"?"Communication":guided.task==="golive"?"Go-Live":guided.task==="analyze"?"Technical":"Onboarding",
+  source:"AI Suggestion",situation:f.stage,content:guided.result,tags:"guided, "+guided.task,verified:"Unverified",created:new Date().toISOString().slice(0,10)});
+ save();renderCards();renderRecent();toast("Saved as AI Suggestion — verify before relying on it");}
+function saveGuidedTemplate(){ensurePrefs();const name=FLOWS[guided.task].title+" (mine)";
+ state.templates.push({name,task:guided.task,answers:{...guided.answers}});save();renderTemplates();toast("Template saved — find it under Workflows");}
 function renderAll(){renderRoutine();renderStats();renderCards();renderPlaybooks();}
-renderAll();initHome();
+renderAll();initHome();renderTemplates();$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")askAI();});
 </script>
 </body>
 </html>
