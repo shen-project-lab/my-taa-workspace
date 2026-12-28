@@ -545,10 +545,10 @@ function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{go(b.dataset.view);if(b.dataset.view==="growth")renderGrowth();});
 
 /* Home */
-const QUICK=[["Onboard a<br>customer","👥","onboard"],
- ["Prepare for<br>Go-Live","🚀","golive"],
- ["Write a<br>customer email","💬","email"],
- ["Analyze a<br>scenario","🔍","analyze"]];
+const QUICK=[["Onboard a customer","👥","onboard"],
+ ["Prepare for Go-Live","🚀","golive"],
+ ["Write a customer email","💬","email"],
+ ["Analyze a scenario","🔍","analyze"]];
 $("quickActions").innerHTML=QUICK.map((q,i)=>`<button class="qa qa-${i}" onclick="startGuided(QUICK[${i}][2])"><span class="qa-ic">${q[1]}</span><b>${q[0]}</b><span class="arrow">→</span></button>`).join("");
 function quick(i){const q=QUICK[i];go(q[2]);if(q[3])runSkill(q[3]);}
 function renderRoutine(){const today=new Date().toISOString().slice(0,10);
@@ -1397,6 +1397,13 @@ Object.assign(I18N_JA,{
 "Prepare a QBR":"QBRを準備","Write an executive summary":"エグゼクティブサマリーを作成",
 "Sakura pink":"桜ピンク","Sky blue":"空色","Mint":"ミント","Lavender":"ラベンダー","Cream":"クリーム",
 "Peach":"ピーチ","Rose":"ローズ","Cloud grey":"クラウドグレー"
+});
+Object.assign(I18N_JA,{
+"customer":"顧客","Search anything":"何でも検索","e.g.":"例：",
+"no backlog, no debt. Tick what you do today.":"溜め込みなし、借りなし。今日やったことをチェックしましょう。",
+"Skills":"スキル","Stored locally in this browser only.":"このブラウザにのみ保存されています。",
+"Technical":"技術","Search knowledge...":"ナレッジを検索...","Ask anything about your work...":"仕事について何でも聞いてください...",
+"Dec":"12月","Ask":"聞く"
 });
 /* partial replacements for composite strings */
 const I18N_PARTIAL=[
